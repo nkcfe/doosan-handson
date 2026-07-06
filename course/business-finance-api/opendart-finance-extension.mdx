@@ -1,0 +1,74 @@
+---
+title: 신사업 재무분석 확장 포인트
+slug: /business-finance-api/opendart-finance-extension
+description: OpenDART 기업개황 API 실습을 단일회사 전체 재무제표 API와 신사업 재무분석 Agent로 확장하는 방법을 정리합니다.
+displayed_sidebar: businessFinanceSidebar
+---
+
+# 신사업 재무분석 확장 포인트
+
+실습 1-2에서 확인한 것은 “외부 API를 Agent Tool로 붙이는 방법”입니다.
+신사업팀 재무데이터 분석 Agent는 같은 패턴을 재무제표 API에 적용해 확장합니다.
+
+## 확장 대상 API
+
+OpenDART의 `단일회사 전체 재무제표` API는 재무제표 항목을 JSON으로 조회합니다.
+
+| 항목 | 값 |
+|---|---|
+| 요청 URL | `GET https://opendart.fss.or.kr/api/fnlttSinglAcntAll.json` |
+| 인증 | API key, query parameter `crtfc_key` |
+| 주요 입력 | `corp_code`, `bsns_year`, `reprt_code`, `fs_div` |
+| 예시 보고서 코드 | 사업보고서 `11011`, 반기보고서 `11012`, 1분기 `11013`, 3분기 `11014` |
+| 예시 재무제표 구분 | 연결 `CFS`, 개별 `OFS` |
+
+## 왜 바로 재무제표 API부터 시작하지 않았나
+
+| 구분 | 기업개황 API | 재무제표 API |
+|---|---|---|
+| 학습 난이도 | 낮음 | 중간 이상 |
+| 입력 변수 | `corp_code` 중심 | 회사, 연도, 보고서 코드, 연결/개별 구분 |
+| 응답 해석 | 회사 기본정보 | 계정과목, 재무제표 구분, 당기/전기 금액 |
+| 실습 목적 | REST API Tool 연결 원리 | 실제 신사업 분석 자동화 |
+
+현업자 실습에서는 쉬운 API로 연결 원리를 먼저 익힌 뒤, 재무제표 API는 “같은 방식으로 확장한다”고 연결하는 편이 이해가 빠릅니다.
+
+## Agent 확장 구조
+
+```text
+신사업 재무데이터 분석 Agent
+├── Tool 1: GetCompanyOverview
+│   └── corp_code 기준 회사 기본정보 확인
+├── Tool 2: GetFinancialStatements
+│   └── corp_code + 사업연도 + 보고서 코드 + CFS/OFS 기준 재무제표 조회
+├── Skill: financial-ratio-analysis
+│   └── 매출액, 영업이익, 부채, 자본, 현금성자산, 이자비용 기준 비율 계산
+└── Skill: executive-brief
+    └── 신사업팀 검토용 요약, PPT 아웃라인, 메일 초안 작성
+```
+
+## 재무제표 API용 Instructions 예시
+
+```text
+## OpenDART 재무제표 조회 규칙
+- 사용자가 기업 고유번호, 사업연도, 보고서 코드, 연결/개별 구분을 제공하면 GetFinancialStatements 도구를 호출하세요.
+- 보고서 코드를 자연어로 말하면 다음 값으로 변환하세요: 사업보고서 11011, 반기보고서 11012, 1분기보고서 11013, 3분기보고서 11014.
+- 연결 재무제표 요청은 fs_div=CFS, 개별 재무제표 요청은 fs_div=OFS를 사용하세요.
+- 응답에서 매출액, 영업이익, 자산총계, 부채총계, 자본총계, 현금및현금성자산, 이자비용을 우선 추출하세요.
+- 계정명이 없거나 금액이 비어 있으면 추정하지 말고 "확인 필요"로 표시하세요.
+- 투자 추천, 목표주가, 매수/매도 판단은 제공하지 않습니다.
+```
+
+## 학습 흐름 정리
+
+1. HRD 교육운영 과정에서는 내부 업무 산출물 생성 방식을 다룹니다.
+2. 신사업팀 OpenDART API 과정에서는 외부 REST API를 Agent Tool로 붙이는 방법을 다룹니다.
+3. 먼저 OpenDART 기업개황 API로 연결 원리를 익힙니다.
+4. Preview Activity에서 실제 도구 호출 여부를 확인합니다.
+5. 같은 방식으로 재무제표 API를 추가하면 재무데이터 분석 Agent로 확장할 수 있습니다.
+
+## 참고 자료
+
+- [OpenDART 기업개황 개발가이드](https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019002)
+- [OpenDART 단일회사 전체 재무제표 개발가이드](https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS003&apiId=2019020)
+- [Microsoft Learn: REST API Tool](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-rest-api)

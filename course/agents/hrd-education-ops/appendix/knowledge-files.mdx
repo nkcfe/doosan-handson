@@ -1,0 +1,78 @@
+---
+title: Knowledge 파일 설명
+slug: /agents/hrd-education-ops/appendix/knowledge-files
+description: HRD 교육운영 Agent Demo에서 사용하는 Knowledge 파일의 역할과 사용 위치를 설명합니다.
+displayed_sidebar: handsOnSidebar
+---
+
+# Knowledge 파일 설명
+
+Knowledge 파일은 Agent가 근거로 삼는 기준 자료입니다.
+Instructions에는 운영 원칙을 쓰고, 세부 데이터와 양식은 Knowledge 파일로 분리합니다.
+
+## 실제 참조 방식
+
+Copilot Studio의 Knowledge는 Agent가 답변을 만들 때 검색 가능한 지식 소스로 연결됩니다.
+Instructions에서 `participants.csv를 기준으로 사용한다`고 쓰면 Agent가 파일 경로를 직접 읽는 것이 아니라, 연결된 Knowledge 중 해당 파일의 내용을 grounding으로 사용하도록 유도하는 구조입니다.
+
+이 데모의 Instructions에는 다음 기준을 둡니다.
+
+| 기준 | 내용 |
+|---|---|
+| 요청별 우선 파일 | 교육정보는 `education-info.md`, 참가자는 `participants.csv`, 조 편성은 `grouping-policy.md`와 `group-assignment-runbook.md` |
+| 추정 금지 | Knowledge에 없는 참가자, 이메일, 일정은 만들지 않고 `[확인 필요]`로 표시 |
+| 충돌 처리 | 사용자 입력이 Knowledge와 다르면 사용자 입력을 우선하되 충돌 내용을 `확인 필요`에 표시 |
+| 근거 표시 | 가능한 경우 사용한 Knowledge 파일명을 최종 답변에 표시 |
+
+## 파일 목록
+
+```text
+doosan-agents/agents/hrd-education-ops-assets/knowledge/
+```
+
+| 파일 | 사용 Agent | 역할 |
+|---|---|---|
+| `education-info.md` | 오케스트레이터 | 교육명, 일시, 장소, 대상, 담당자, 문의처 |
+| `participants.csv` | 오케스트레이터, 조 편성 Agent | 더미 참가자 20명 |
+| `notice-template.md` | 오케스트레이터, 안내 Skill | 안내문/메일 작성 기준 |
+| `grouping-policy.md` | 조 편성 Agent | 부서 분산, 직무 혼합, 인원 균형 기준 |
+| `group-assignment-runbook.md` | 조 편성 Agent | 입력/출력 계약, 검증 리포트, CSV 형식 |
+| `instructor-log-template.md` | 강사일지 Skill | 강사일지 양식 |
+| `operation-rules.md` | 오케스트레이터 | 더미데이터 사용과 승인 기준 |
+| `sharepoint-outlook-runbook.md` | 오케스트레이터 | SharePoint/Outlook Tool 실행 순서 |
+
+## Agent별 업로드 기준
+
+| Agent | 업로드할 Knowledge |
+|---|---|
+| `HRD 교육운영 Agent Demo` | 8개 전체 파일 |
+| `조 편성 Agent` | `participants.csv`, `grouping-policy.md`, `group-assignment-runbook.md` |
+| `출석부 Agent` | 참가자 명단과 출석부 출력 기준 |
+
+## 파일 관리 기준
+
+| 기준 | 설명 |
+|---|---|
+| 파일명 유지 | Hands on 문서와 Instructions에서 파일명을 참조하므로 이름을 바꾸지 않습니다. |
+| 더미데이터 유지 | 실제 개인정보로 교체하지 않습니다. |
+| 정책 분리 | 조 편성 정책은 `grouping-policy.md`, 출력 계약은 `group-assignment-runbook.md`에 둡니다. |
+| 실행 기준 분리 | SharePoint/Outlook 실행 순서는 `sharepoint-outlook-runbook.md`에 둡니다. |
+
+## Knowledge 검증 질문
+
+업로드 후 Preview에서 아래 질문으로 Knowledge 인식 여부를 확인합니다.
+
+```text
+이 데모에서 사용하는 교육명, 참가자 수, SharePoint 기본 저장 위치를 알려줘.
+근거가 된 파일명도 함께 알려줘.
+```
+
+기대 결과:
+
+- 교육명은 `2026년 3분기 신입 OJT` 기준으로 답합니다.
+- 참가자 수는 20명으로 답합니다.
+- SharePoint 기본 위치는 `doosan_demo / Shared Documents / HDR_DEMO` 기준으로 답합니다.
+- Knowledge 파일명을 근거로 표시합니다.
+
+이전 문서: [Instructions 원문](/docs/agents/hrd-education-ops/appendix/instructions-source)  
+다음 문서: [샘플 산출물](/docs/agents/hrd-education-ops/appendix/sample-outputs)

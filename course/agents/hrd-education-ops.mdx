@@ -1,0 +1,98 @@
+---
+id: hrd-education-ops
+title: HRD 교육운영 데모 에이전트 실습
+slug: /agents/hrd-education-ops
+description: Copilot Studio 새 경험에서 HRD 교육운영 Agent를 구성하는 범용 구축 가이드입니다.
+displayed_sidebar: handsOnSidebar
+---
+
+# HRD 교육운영 데모 에이전트 실습
+
+<LabHeader
+  level="심화"
+  time="90-120분"
+  build="입과안내 링크, Outlook 초안, 조 편성, 출력용 출석부, SharePoint 산출물까지 만드는 HRD 교육운영 Agent"
+/>
+
+이 문서는 Copilot Studio 새 경험을 기준으로 HRD 교육운영 Agent를 구성하는 범용 구축 가이드입니다.
+대상 업무는 교육 안내, 메일 초안, 리마인더, 조 편성, 출석부, 강사일지 작성입니다.
+
+구성 목표는 하나의 거대한 Agent가 모든 업무를 처리하게 만드는 것이 아닙니다.
+오케스트레이터 Agent가 업무 요청을 해석하고, Knowledge, Skill, Connected agent, Tool을 역할별로 호출하도록 설계합니다.
+
+## 완성 모습
+
+완성된 `HRD 교육운영 Agent Demo`는 아래 요청을 받아 필요한 업무를 분해하고 실행합니다.
+
+```text
+2026년 3분기 신입 OJT 교육 운영 준비해줘.
+입과안내 페이지 링크, 안내메일 초안, 리마인더 메일 초안, 4개 조 편성,
+출력용 출석부, 강사일지 초안까지 만들어줘.
+SharePoint 저장 위치는 기본값을 사용해줘.
+메일은 발송하지 말고 초안으로만 만들어줘.
+```
+
+<Shot
+  src="/img/handson/hrd-education-ops/01-hrd-agent-build.jpg"
+  alt="Copilot Studio 새 경험에서 HRD 교육운영 Agent Demo의 구성 요소가 보이는 Build 화면"
+  caption="완성된 HRD 교육운영 Agent Demo. Instructions, Skills, Tools, Knowledge, Connected agents가 한 화면에 구성되어 있습니다."
+/>
+
+## 실제 데모 구성값
+
+| 항목 | 값 |
+|---|---|
+| 환경 | Doosan |
+| 오케스트레이터 Agent | `HRD 교육운영 Agent Demo` |
+| 오케스트레이터 Agent ID | `a6085b70-c431-4403-891e-4e8d7fcfc7c0` |
+| 조 편성 Agent | `조 편성 Agent` |
+| 조 편성 Agent ID | `1ff49896-5629-422c-a7b6-d32ba4d94276` |
+| 기본 SharePoint 사이트 | `https://weplanetwepla.sharepoint.com/sites/doosan_demo` |
+| 기본 문서 라이브러리 | `Shared Documents` |
+| 기본 폴더 | `HDR_DEMO` |
+
+## 문서 구성
+
+| 순서 | 문서 | 내용 |
+|---|---|---|
+| 1 | [데모 에이전트 아키텍처](/docs/agents/hrd-education-ops/architecture) | 오케스트레이터, Skill, Connected agent, Tool의 전체 구조 |
+| 2 | [설계 의사결정](/docs/agents/hrd-education-ops/design-decisions) | 단일 Agent가 아닌 멀티에이전트 구조를 선택한 이유 |
+| 3 | [단계별 실습](/docs/agents/hrd-education-ops/hands-on/prerequisites) | Copilot Studio 화면 기준 상세 구축 절차 |
+| 4 | [부록](/docs/agents/hrd-education-ops/appendix/instructions-source) | Instructions 원문, Knowledge 파일, 샘플 산출물, 트러블슈팅 |
+
+## 산출물
+
+| 산출물 | 구현 방식 | 결과 |
+|---|---|---|
+| 입과안내 페이지 | Skill + SharePoint `파일 만들기` + `공유 링크 만들기` | 링크로 접속 가능한 안내 페이지 |
+| 안내메일 초안 | Skill + Outlook `이메일 메시지 초안 작성` | Outlook 초안 |
+| 리마인더 메일 초안 | Skill + Outlook `이메일 메시지 초안 작성` | Outlook 초안 |
+| 조 편성표 | `조 편성 Agent` Connected agent | 4개 조 편성표와 검증 리포트 |
+| 출력용 출석부 | `출석부 Agent` + SharePoint `파일 만들기` | 출력 가능한 CSV 또는 문서 파일 |
+| 강사일지 초안 | Skill + SharePoint `파일 만들기` | 교육 운영 기록 초안 |
+
+## 기본 저장 위치
+
+| 항목 | 값 |
+|---|---|
+| 사이트 주소 | `https://weplanetwepla.sharepoint.com/sites/doosan_demo` |
+| 문서 라이브러리 | `Shared Documents` |
+| 상위 폴더 | `HDR_DEMO` |
+| 교육별 폴더 | `HDR_DEMO/HRD-Agent-Demo/{교육명}-{교육일자}` |
+
+## 사용 데이터 기준
+
+이 데모는 더미데이터 기반입니다.
+실제 임직원 개인정보, 내부 교육 자료, 실제 수신자 메일은 사용하지 않습니다.
+
+| 데이터 | 기준 |
+|---|---|
+| 참가자 명단 | `participants.csv`의 더미 참가자 20명 |
+| 이메일 | `example.com` 도메인의 데모용 주소 |
+| 교육 정보 | `education-info.md`의 2026년 3분기 신입 OJT 예시 |
+| 운영 규칙 | `operation-rules.md`, `sharepoint-outlook-runbook.md` |
+
+## 시작하기
+
+구조를 먼저 확인하려면 [데모 에이전트 아키텍처](/docs/agents/hrd-education-ops/architecture)로 이동합니다.
+바로 따라 만들려면 [00. 준비물과 더미데이터 확인](/docs/agents/hrd-education-ops/hands-on/prerequisites)부터 진행합니다.

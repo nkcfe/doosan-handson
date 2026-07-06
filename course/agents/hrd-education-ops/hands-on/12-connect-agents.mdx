@@ -1,0 +1,72 @@
+---
+title: 12. Connected agents 연결하기
+slug: /agents/hrd-education-ops/hands-on/connect-agents
+description: HRD 교육운영 Agent Demo에 조 편성 Agent와 출석부 Agent를 Connected agents로 연결합니다.
+displayed_sidebar: handsOnSidebar
+---
+
+# 12. Connected agents 연결하기
+
+이 단계에서는 오케스트레이터 Agent에 하위 Agent를 연결합니다.
+연결 대상은 `조 편성 Agent`와 `출석부 Agent`입니다.
+
+## 연결 대상
+
+| Connected agent | 연결 목적 |
+|---|---|
+| `조 편성 Agent` | 참가자 명단을 기준으로 조 편성표와 검증 리포트 생성 |
+| `출석부 Agent` | 출력용 출석부 표 생성 |
+
+## 화면 작업
+
+<Step n={1} title="오케스트레이터 Agent로 이동">
+
+`HRD 교육운영 Agent Demo`의 Build 화면으로 이동합니다.
+
+✅ 확인: 오른쪽 패널에서 `Connected agents` 영역이 보이면 정상입니다.
+
+</Step>
+
+<Step n={2} title="조 편성 Agent 연결">
+
+`Connected agents` 영역에서 추가 버튼을 선택하고 `조 편성 Agent`를 연결합니다.
+
+✅ 확인: Connected agents 목록에 `조 편성 Agent`가 표시되면 정상입니다.
+
+</Step>
+
+<Step n={3} title="출석부 Agent 연결">
+
+같은 방식으로 `출석부 Agent`를 연결합니다.
+출석부 Agent가 아직 없다면 이 단계는 생략하고 오케스트레이터가 출석부 목업을 생성하도록 둡니다.
+
+✅ 확인: Connected agents 목록에 `출석부 Agent`가 표시되거나, 목업 처리 기준이 Instructions에 들어가 있으면 정상입니다.
+
+</Step>
+
+<Shot
+  src="/img/handson/hrd-education-ops/01-hrd-agent-build.jpg"
+  alt="HRD 교육운영 Agent Demo에 Connected agents가 연결된 Build 화면"
+  caption="오케스트레이터 Build 화면의 Connected agents 영역에서 `출석부 Agent`, `조 편성 Agent` 연결 상태를 확인합니다."
+/>
+
+## Instructions 확인
+
+Connected agents를 붙인 뒤 오케스트레이터 Instructions에 아래 문장이 포함되어 있어야 합니다.
+
+```text
+조 편성은 Child agent인 "조 편성 Agent"에 위임합니다.
+출석부는 Connected agent인 "출석부 Agent"에 위임합니다.
+연결되지 않은 경우 출석부 목업 초안을 제공합니다.
+하위 에이전트나 Skill 결과를 그대로 붙이지 말고,
+담당자가 바로 검토할 수 있게 요약과 다음 행동을 함께 정리합니다.
+```
+
+## 완료 기준
+
+- `조 편성 Agent`가 Connected agents에 연결되었습니다.
+- `출석부 Agent` 연결 또는 목업 처리 기준이 준비되었습니다.
+- 오케스트레이터 Instructions에 위임 기준이 반영되었습니다.
+
+이전 단계: [11. 출석부 Agent 연결 기준](/docs/agents/hrd-education-ops/hands-on/attendance-agent)  
+다음 단계: [13. SharePoint Tool 연결하기](/docs/agents/hrd-education-ops/hands-on/sharepoint-tools)

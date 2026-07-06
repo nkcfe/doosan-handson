@@ -1,0 +1,102 @@
+---
+id: concept-new-experience
+title: 3. 새 경험 개요
+slug: /concepts/copilot-studio-new-experience
+description: Copilot Studio 새 에이전트 경험의 4개 탭, Build 구성요소(Instructions·Knowledge·Tools·Skills·Model·Memory·Microsoft IQ), 생애주기를 정리합니다.
+displayed_sidebar: conceptsSidebar
+---
+
+import Admonition from '@theme/Admonition';
+
+# 3. 새 경험 개요
+
+New agent experience는 **대화 흐름을 노드로 모두 그리는 방식**이 아니라, 에이전트의 목적·지식·도구·스킬을 한 화면에서 구성하고 오케스트레이션 런타임이 적절한 구성요소를 선택하게 하는 방식입니다.
+Microsoft Learn 기준으로 new experience는 자연어 우선 저작, 통합된 Build 화면, enhanced orchestration runtime을 중심으로 설명됩니다.
+
+<Admonition type="warning" title="프리뷰 주의">
+New agent experience는 **production-ready preview** 상태입니다. 핵심 흐름은 실습에 사용할 수 있지만, 일부 UI와 기능 범위는 바뀔 수 있으므로 현장에서는 화면 이름보다 구조를 먼저 설명합니다.
+</Admonition>
+
+## 화면은 4개의 탭이다
+
+새 경험은 저작·테스트·운영이 **한 화면의 4개 탭**으로 통합돼 있습니다. 클래식처럼 Topics/Knowledge/Actions/Settings로 흩어져 있지 않습니다.
+
+| 탭 | 하는 일 | 현업이 던지는 질문 |
+|---|---|---|
+| **Build** | 정체성·지침·지식·도구·스킬·모델 구성 | "이 에이전트를 어떻게 만들지?" |
+| **Preview** | 대화로 직접 테스트 | "요청하면 제대로 답하나?" |
+| **Evaluate** | 테스트 세트로 품질 측정 | "여러 상황에서 일관되게 동작하나?" |
+| **Monitor** | 최근 작업·접근 파일·활동 추적 | "배포 후 실제로 잘 쓰이나?" |
+
+이 순서가 곧 뒤에서 볼 [만드는 순서](#만드는-순서)와 이어집니다.
+
+## Build 탭 핵심 구성요소
+
+Build 탭에서 에이전트에 붙이는 부품들입니다. [1. AI Agent란?](/docs/concepts/what-is-agent)의 비유(매뉴얼·자료함·손·체크리스트)가 여기에 그대로 대응합니다.
+
+| 구성요소 | 역할 |
+|---|---|
+| **Instructions** | 에이전트의 역할, 업무 범위, 금지 행동, 승인 조건을 자연어로 정의 |
+| **Knowledge** | 교육정보, 참가자명단, 양식, 규칙처럼 답변과 산출물의 근거가 되는 자료 |
+| **Tools** | Outlook, SharePoint, Workflow, connector처럼 실제 행동을 수행하는 실행 수단 |
+| **Skills** | 안내메일 작성, 강사일지 작성처럼 반복 가능한 업무 지침 묶음 |
+| **Connected agents** | 이미 만들어진 다른 에이전트에 업무를 위임 |
+| **Model** | 에이전트 추론에 사용할 모델 선택 (GPT·Claude 등) |
+| **Memory** | 대화 간 사용자별 선호·맥락을 기억해 개인화 (2026-06 신규, 토글) |
+| **Microsoft IQ** | 이메일·캘린더·파일·Teams 등 M365 조직 데이터에 동적 연결 (2026-06 신규) |
+
+<Admonition type="note" title="Memory와 Microsoft IQ는 '더 알게 하는' 스위치">
+두 기능 모두 2026년 6월 새 경험과 함께 추가됐습니다. **Memory**는 사용자별 컨텍스트를 대화 사이에 유지하고(28일 미사용 시 자동 삭제), **Microsoft IQ**는 조직의 실데이터(Work IQ 등)에 연결합니다. 데모 단계에서는 더미데이터로 시작하고, 실데이터 연결은 승인·권한을 확인한 뒤 켭니다.
+</Admonition>
+
+<Admonition type="tip" title="Instructions가 부실하면 도구가 선택되지 않는다">
+"왜 이 스킬이나 도구를 안 썼지?"의 답은 보통 모델보다 **Instructions와 description**에 있습니다. 각 Skill, Tool, Connected agent는 "언제 써야 하는지"가 설명되어 있어야 합니다.
+</Admonition>
+
+## HRD 데모에서의 매핑
+
+| New experience 구성요소 | HRD 교육운영 Agent에서의 역할 |
+|---|---|
+| Instructions | "교육 운영 요청을 받아 안내메일, 조편성, 출석부, 강사일지를 선택·조합하라"는 오케스트레이터 지침 |
+| Knowledge | 더미 교육 기본정보, 참가자 명단, 안내문 톤, 조편성 기준, 강사일지 양식 |
+| Skills | 안내문 작성, 안내메일 초안 작성, 리마인더 초안 작성, 강사일지 작성 |
+| Child agent | 조 편성 Agent. 부서 분산·인원 균형 같은 판단이 필요하기 때문 |
+| Connected agent | 출석부 Agent. 이미 만들어진 에이전트를 재사용하는 구조를 보여주기 위해 사용 |
+| Tools / Workflows | 메일 발송, 파일 저장. 데모에서는 승인 직전 또는 목업으로 제한 |
+
+## 에이전트 생애주기
+
+새 경험의 에이전트는 다음 5단계를 돕니다. 4개 탭이 이 흐름을 그대로 담고 있습니다.
+
+```text
+Create  →  Build       →  Test              →  Publish     →  Monitor
+생성       지침·지식·도구     Preview·Evaluate       채널 게시        운영 추적
+           스킬·모델 구성      로 검증               (Teams/웹 등)
+```
+
+## 만드는 순서
+
+아래는 위 생애주기를 HRD 교육운영 데모에 적용한 구체적 순서입니다.
+
+1. HRD 교육운영 Agent를 만들고 목적을 한 문단으로 설명합니다.
+2. Instructions에 역할, 허용 행동, 금지 행동, 승인 조건을 적습니다.
+3. 더미 Knowledge를 추가합니다.
+4. 산출물 작성용 Skills를 추가합니다.
+5. 조 편성 Child agent를 추가합니다.
+6. 출석부 Connected agent를 연결하거나 목업으로 설명합니다.
+7. Preview에서 "2026년 3분기 신입 OJT 교육 운영 준비해줘"를 테스트합니다.
+8. 발송·저장 전 승인 요청이 나오는지 확인합니다.
+
+## 다음으로
+
+- [4. Skill 기반 새 경험 전체 가이드](/docs/concepts/skill-based-new-experience-guide) — 새 경험을 Skill 중심으로 설계·검증하는 전체 흐름을 봅니다.
+
+<Admonition type="warning" title="시점 주의 (2026-06)">
+새 경험은 기능이 월 단위로 빠르게 롤아웃되는 **Production-Ready Preview**입니다. Skills·Memory·Microsoft IQ는 2026년 6월 추가된 기능으로, 세부 UI·명칭은 바뀔 수 있습니다. 현장에서는 화면 이름보다 **구조(지침·근거·행동·재사용)**를 기준으로 설명하세요.
+</Admonition>
+
+## 공식 문서
+
+- https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
+- https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/classic-vs-new
+- https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents

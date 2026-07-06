@@ -1,0 +1,123 @@
+---
+title: 1. 데모 에이전트 아키텍처
+slug: /agents/hrd-education-ops/architecture
+description: HRD 교육운영 데모 에이전트의 오케스트레이터, Skill, Connected agent, Tool 구조를 설명합니다.
+displayed_sidebar: handsOnSidebar
+---
+
+# 1. 데모 에이전트 아키텍처
+
+HRD 교육운영 Agent는 하나의 Agent가 모든 일을 직접 처리하는 구조가 아닙니다.
+`HRD 교육운영 Agent Demo`가 오케스트레이터 역할을 맡고, 업무 성격에 따라 Knowledge, Skill, Connected agent, Tool을 선택해 호출합니다.
+
+## 전체 구조
+
+```mermaid
+flowchart LR
+  User["교육운영 담당자"] --> Orchestrator["HRD 교육운영 Agent Demo<br/>오케스트레이터"]
+
+  Orchestrator --> Knowledge["Knowledge<br/>교육정보, 참가자, 운영규칙, Tool 실행 기준"]
+  Orchestrator --> Skills["Skills<br/>안내문, 안내메일, 리마인더, 강사일지"]
+  Orchestrator --> GroupAgent["조 편성 Agent<br/>정책 기반 편성 + 자체 검증"]
+  Orchestrator --> AttendanceAgent["출석부 Agent<br/>출력용 출석부 구조 생성"]
+  Orchestrator --> SharePoint["SharePoint Tools<br/>폴더, 파일, 공유 링크"]
+  Orchestrator --> Outlook["Outlook Tools<br/>초안 작성, 승인 후 발송"]
+
+  SharePoint --> Outputs["입과안내 페이지<br/>출석부 CSV<br/>조 편성표<br/>강사일지"]
+  Outlook --> MailDrafts["안내메일 초안<br/>리마인더 초안"]
+```
+
+<Shot
+  src="/img/handson/hrd-education-ops/01-hrd-agent-build.jpg"
+  alt="Copilot Studio 새 경험에서 HRD 교육운영 Agent Demo의 Build 화면"
+  caption="Copilot Studio 새 경험의 Build 화면. 오른쪽 패널에 Skills, Tools, Knowledge, Connected agents가 역할별로 구성되어 있습니다."
+/>
+
+## 구성 요소
+
+| 구성 요소 | 이 데모에서의 역할 | 대표 예시 |
+|---|---|---|
+| Instructions | 사용자의 요청을 교육운영 업무로 분해하고 실행 순서를 정합니다. | "조 편성은 조 편성 Agent에 위임", "메일은 기본 초안 생성" |
+| Knowledge | Agent가 판단할 때 참고할 더미데이터와 운영 기준입니다. | 교육정보, 참가자 명단, 조 편성 정책, SharePoint 실행 기준 |
+| Skill | 정해진 양식의 문서 또는 메일 초안을 생성합니다. | 입과안내, 안내메일, 리마인더, 강사일지 |
+| Connected agent | 독립 판단과 검증이 필요한 하위 업무를 수행합니다. | 조 편성 Agent, 출석부 Agent |
+| Tool | SharePoint/Outlook 같은 외부 시스템 작업을 실행합니다. | 파일 만들기, 공유 링크 만들기, 메일 초안 작성 |
+
+## Knowledge 참조 방식
+
+이 데모에서 Knowledge는 별도 API 호출처럼 노출되지 않습니다.
+Agent가 사용자 요청을 처리할 때 연결된 Knowledge를 검색해 필요한 근거를 가져오며, Instructions는 어떤 업무에서 어떤 Knowledge를 우선 참조할지 지정합니다.
+
+| 요청 유형 | 우선 참조 Knowledge | 사용 방식 |
+|---|---|---|
+| 교육 기본정보 확인 | `education-info.md` | 교육명, 일정, 장소, 대상, 담당자, 문의처 확인 |
+| 참가자 기반 산출물 | `participants.csv` | 이름, 사번, 부서, 직무, 이메일 확인 |
+| 입과안내/메일 작성 | `notice-template.md` | 안내문 구성과 문체 기준 확인 |
+| 조 편성 | `participants.csv`, `grouping-policy.md`, `group-assignment-runbook.md` | 조 편성 Agent에 위임하기 전 기준과 입력을 확인 |
+| SharePoint/Outlook 실행 | `sharepoint-outlook-runbook.md`, `operation-rules.md` | 저장 위치, 파일명, 초안/발송 승인 기준 확인 |
+
+## 실제 연결 상태
+
+| 영역 | 실제 구성 |
+|---|---|
+| Skills | `hrd-instructor-log`, `hrd-reminder-mail`, `hrd-program-notice`, `hrd-announcement-mail` |
+| Tools | `메일 보내기`, `파일 또는 폴더에 대한 공유 링크 만들기`, `새 폴더 만들기`, `이메일 메시지 초안 작성`, `파일 만들기` |
+| Knowledge | `grouping-policy.md`, `sharepoint-outlook-runbook.md`, `education-info.md`, `operation-rules.md`, `group-assignment-runbook.md` 외 업로드 파일 |
+| Connected agents | `출석부 Agent`, `조 편성 Agent` |
+
+<Shot
+  src="/img/handson/hrd-education-ops/04-hrd-agent-preview.jpg"
+  alt="HRD 교육운영 Agent Demo Preview 초기 화면"
+  caption="실제 `HRD 교육운영 Agent Demo` Preview 화면입니다. Build에서 구성한 Agent가 Preview에서 대화 가능한 상태인지 확인합니다."
+/>
+
+## 업무 흐름
+
+사용자가 "교육 운영 준비"를 요청하면 오케스트레이터는 먼저 필요한 산출물을 식별합니다.
+그 다음 Knowledge에서 교육 정보와 참가자 명단을 확인하고, 각 산출물에 맞는 Skill, Connected agent, Tool을 호출합니다.
+
+| 단계 | 처리 내용 | 사용하는 구성 요소 |
+|---|---|---|
+| 1 | 요청에서 필요한 산출물 추출 | Instructions |
+| 2 | 교육명, 일시, 장소, 대상, 담당자 확인 | Knowledge |
+| 3 | 입과안내/메일/강사일지 초안 작성 | Skills |
+| 4 | 참가자 20명 기준 조 편성 | 조 편성 Agent |
+| 5 | 출력용 출석부 구조 생성 | 출석부 Agent |
+| 6 | SharePoint에 파일 저장 및 링크 생성 | SharePoint Tools |
+| 7 | Outlook에 안내메일/리마인더 초안 생성 | Outlook Tools |
+| 8 | 링크, 파일명, 확인 필요 항목 정리 | Instructions |
+
+## 산출물 관계
+
+```mermaid
+flowchart TB
+  Data["더미데이터<br/>education-info.md<br/>participants.csv"] --> Notice["입과안내 페이지"]
+  Data --> Mail["안내메일 초안"]
+  Data --> Reminder["리마인더 초안"]
+  Data --> Grouping["조 편성표"]
+  Data --> Attendance["출석부"]
+  Data --> Log["강사일지"]
+
+  Notice --> SharePoint["SharePoint 저장"]
+  Grouping --> SharePoint
+  Attendance --> SharePoint
+  Log --> SharePoint
+  Mail --> Outlook["Outlook 초안"]
+  Reminder --> Outlook
+```
+
+## 기본 경계
+
+이 데모는 범용 구조를 보여주기 위한 더미데이터 기반 예시입니다.
+따라서 실제 개인정보, 실제 내부 교육자료, 실제 메일 발송 결과를 생성하거나 추정하지 않습니다.
+
+| 경계 | 기준 |
+|---|---|
+| 개인정보 | 더미 참가자와 `example.com` 이메일만 사용 |
+| 파일 저장 | 기본 SharePoint 폴더 또는 사용자가 명시한 폴더만 사용 |
+| 메일 발송 | 기본은 초안 생성, 발송은 명시적 승인 후 실행 |
+| 미확인 정보 | 추정하지 않고 `확인 필요`로 표시 |
+
+## 다음 문서
+
+구성 요소를 왜 이렇게 나누는지 확인하려면 [2. 설계 의사결정](/docs/agents/hrd-education-ops/design-decisions)으로 이동합니다.

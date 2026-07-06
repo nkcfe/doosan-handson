@@ -1,0 +1,84 @@
+---
+title: 13. SharePoint Tool 연결하기
+slug: /agents/hrd-education-ops/hands-on/sharepoint-tools
+description: HRD 교육운영 Agent Demo에 SharePoint 폴더 생성, 파일 생성, 공유 링크 생성 Tool을 연결합니다.
+displayed_sidebar: handsOnSidebar
+---
+
+# 13. SharePoint Tool 연결하기
+
+SharePoint Tool은 Agent가 만든 산출물을 실제 파일로 저장하고, 필요한 경우 접근 링크를 만드는 역할을 합니다.
+문서 본문을 생성하는 것은 Skill/Agent의 역할이고, 파일 저장과 공유 링크 생성은 Tool의 역할입니다.
+
+## 추가할 Tool
+
+| Tool | 사용 시점 |
+|---|---|
+| `새 폴더 만들기` | 교육별 산출물 폴더 생성 |
+| `파일 만들기` | 입과안내 페이지, 출석부, 조 편성표, 강사일지 저장 |
+| `파일 또는 폴더에 대한 공유 링크 만들기` | 입과안내 페이지 또는 산출물 폴더 링크 생성 |
+
+## 기본 입력값
+
+| 항목 | 값 |
+|---|---|
+| 사이트 주소 | `https://weplanetwepla.sharepoint.com/sites/doosan_demo` |
+| 문서 라이브러리 | `Shared Documents` |
+| 상위 폴더 | `HDR_DEMO` |
+| 교육별 폴더 | `HDR_DEMO/HRD-Agent-Demo/{교육명}-{교육일자}` |
+
+## 화면 작업
+
+<Step n={1} title="Tools 영역에서 SharePoint 선택">
+
+오케스트레이터 Build 화면의 `Tools` 영역에서 SharePoint connector를 선택합니다.
+
+✅ 확인: SharePoint 액션 목록이 보이면 정상입니다.
+
+</Step>
+
+<Step n={2} title="폴더/파일/링크 액션 추가">
+
+아래 3개 액션을 Agent에 추가합니다.
+
+```text
+새 폴더 만들기
+파일 만들기
+파일 또는 폴더에 대한 공유 링크 만들기
+```
+
+✅ 확인: Tools 목록에 SharePoint 액션 3개가 표시되면 정상입니다.
+
+</Step>
+
+<Step n={3} title="Instructions에 Tool 사용 기준 확인">
+
+Tool이 경로를 물을 때 사용할 기본값이 Instructions에 들어가 있는지 확인합니다.
+
+```text
+"새 폴더 만들기"로 교육별 폴더를 만든 뒤
+"파일 만들기"로 입과안내 페이지, 출력용 출석부, 조 편성표, 강사일지를 저장합니다.
+"파일 또는 폴더에 대한 공유 링크 만들기"로 입과안내 페이지 또는 교육별 폴더의 접근 링크를 만듭니다.
+```
+
+✅ 확인: Tool 실행 시 사이트 주소, 라이브러리, 폴더 경로를 기본값으로 사용할 수 있으면 정상입니다.
+
+</Step>
+
+## 저장할 파일 예시
+
+| 파일 | 내용 |
+|---|---|
+| `01_admission-guide.html` | 입과안내 페이지 |
+| `04_attendance-sheet.csv` | 출력용 출석부 |
+| `05_group-assignment.csv` | 조 편성표 |
+| `06_instructor-log.md` | 강사일지 |
+
+## 완료 기준
+
+- SharePoint Tool 3개가 오케스트레이터에 연결되었습니다.
+- 기본 저장 위치가 Instructions에 반영되었습니다.
+- Tool 실행 결과로 파일명, 파일 링크, 폴더 링크를 최종 답변에 정리하도록 기준이 들어갔습니다.
+
+이전 단계: [12. Connected agents 연결하기](/docs/agents/hrd-education-ops/hands-on/connect-agents)  
+다음 단계: [14. Outlook Tool 연결하기](/docs/agents/hrd-education-ops/hands-on/outlook-tools)

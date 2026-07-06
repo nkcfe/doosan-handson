@@ -1,0 +1,329 @@
+---
+id: concept-skill-based-new-experience-guide
+title: 4. Skill 기반 새 경험 전체 가이드
+slug: /concepts/skill-based-new-experience-guide
+description: Microsoft 공식 문서 기준으로 Copilot Studio 새 경험을 Skill 중심으로 이해하고 설계하는 범용 가이드입니다.
+displayed_sidebar: conceptsSidebar
+---
+
+import Admonition from '@theme/Admonition';
+
+# 4. Skill 기반 새 경험 전체 가이드
+
+이 문서는 Copilot Studio **new agent experience**를 Skill 중심으로 이해하기 위한 범용 가이드입니다.
+특정 강의 진행자만 보는 교안이 아니라, Copilot Studio로 Agent를 처음 설계하는 사람도 읽을 수 있게 공식 문서의 개념을 실제 화면과 함께 정리합니다.
+
+<Admonition type="warning" title="문서 확인 시점">
+이 가이드는 2026-07-05 KST 기준 Microsoft Learn 공식 문서를 확인해 작성했습니다. New agent experience와 Skills는 공식 문서에서 prerelease 또는 preview 성격으로 안내되므로, 실제 테넌트 화면과 기능 노출 상태는 달라질 수 있습니다.
+</Admonition>
+
+## 한 줄 요약
+
+Skill 기반 새 경험은 Agent를 긴 프롬프트 하나로 만드는 방식이 아닙니다.
+Agent의 전체 경계는 **Instructions**에 두고, 반복 업무 절차는 **Skills**로 분리하며, 외부 실행은 **Tools**로 맡기고, 검증은 **Preview/Evaluate/Monitor**에서 확인하는 구조입니다.
+
+```text
+Instructions = Agent 전체 역할과 경계
+Knowledge    = 답변의 근거 자료
+Skills       = 반복 가능한 업무 처리 절차
+Tools        = 외부 시스템 실행 수단
+Preview      = 한 건씩 디버깅
+Evaluate     = 여러 케이스 반복 검증
+Monitor      = 배포 후 활동 관찰
+```
+
+## 새 경험이란
+
+Microsoft 공식 문서에서 new agent experience는 자연어 우선 저작, 단일 작성 화면, enhanced orchestration runtime을 중심으로 설명됩니다.
+Classic 경험처럼 모든 대화 흐름을 topic, trigger, node로 직접 설계하기보다, Agent의 목적과 경계, 사용할 지식과 실행 수단을 설명하고 오케스트레이션 런타임이 적절한 구성요소를 선택하게 합니다.
+
+<Admonition type="info" title="Classic과 바로 변환되지 않는다">
+New experience로 만든 Agent는 Classic experience로 전환할 수 없고, Classic Agent도 New experience로 전환할 수 없습니다. 처음 만들 때 어떤 경험을 사용할지 결정해야 합니다.
+</Admonition>
+
+## 화면 구조
+
+새 경험은 Build, Preview, Evaluate, Monitor 탭을 중심으로 구성됩니다.
+
+| 탭 | 목적 | 언제 보는가 |
+|---|---|---|
+| **Build** | Agent의 Instructions, Model, Microsoft IQ, Skills, Tools, Knowledge, Connected agents, Memory를 구성 | 만들고 수정할 때 |
+| **Preview** | Agent와 직접 대화하며 응답, 지식 검색, Tool/Skill 호출을 확인 | 한 건씩 디버깅할 때 |
+| **Evaluate** | 테스트 대화 세트로 Agent 품질을 반복 평가 | 배포 전 회귀 검증할 때 |
+| **Monitor** | 배포 후 세션, 오류, 사용량, Tool 사용 등을 확인 | 운영 중 상태를 볼 때 |
+
+<Shot
+  src="/img/handson/business-finance-api/03-new-agent-start.png"
+  alt="Copilot Studio 새 경험에서 Agent를 새로 만든 직후 Build 탭 화면"
+  caption="새 Agent를 만들면 Build 탭에서 이름, Instructions, 오른쪽 구성요소 패널을 중심으로 시작합니다."
+/>
+
+## Build 탭에서 보는 구성요소
+
+Build 탭은 Agent의 정체성과 사용 가능한 자원을 한 화면에서 구성하는 곳입니다.
+공식 문서 기준으로 Build 탭의 핵심 영역은 Instructions editor와 components panel입니다.
+
+| 구성요소 | 역할 | 설계 질문 |
+|---|---|---|
+| **Instructions** | Agent의 역할, 톤, 범위, 금지선, 승인 조건 | 이 Agent는 무엇을 해야 하고 무엇을 하면 안 되는가? |
+| **Model** | 추론과 응답에 사용할 모델 | 복잡한 추론이 필요한가, 속도가 중요한가? |
+| **Microsoft IQ** | M365 업무 맥락과 조직 데이터를 동적으로 연결 | 메일, 일정, Teams, 파일 맥락이 필요한가? |
+| **Skills** | 특정 업무를 처리하는 재사용 가능한 지침 | 반복되는 작성/정리 절차가 있는가? |
+| **Tools** | Connector, MCP server, REST API, Workflow 등 외부 실행 수단 | 외부 시스템에서 실제 행동이 필요한가? |
+| **Knowledge** | Agent가 참조할 파일, 사이트, 데이터 | 답변 근거가 되는 승인된 자료는 무엇인가? |
+| **Connected agents** | 다른 Agent에 업무 위임 | 별도 전문 Agent가 맡아야 할 영역인가? |
+| **Memory** | 사용자별, Agent별 기억 | 다음 대화에도 반영할 사용자별 맥락이 있는가? |
+
+<Shot
+  src="/img/handson/hrd-education-ops/01-hrd-agent-build.jpg"
+  alt="Skills, Tools, Knowledge, Connected agents가 구성된 Copilot Studio Build 탭 화면"
+  caption="Build 탭 오른쪽 패널에서 Skills, Tools, Knowledge, Connected agents, Memory를 함께 볼 수 있습니다."
+/>
+
+## Skill이란
+
+Skill은 Agent가 특정 유형의 업무를 처리할 때 따르는 **재사용 가능한 지침 묶음**입니다.
+공식 문서 기준으로 Skill은 `name`, `description`, Markdown instructions로 정의되며, 오케스트레이션 런타임은 사용자의 요청과 Skill description을 보고 어떤 Skill을 활성화할지 판단합니다.
+
+Skill은 아래 상황에 적합합니다.
+
+| Skill로 적합 | 이유 |
+|---|---|
+| 안내메일, 보고서, 일지처럼 산출물 구조가 반복된다 | 출력 형식과 작성 규칙을 재사용할 수 있다 |
+| 여러 Agent에서 같은 업무 절차를 공유하고 싶다 | Markdown 파일 또는 package로 이동하기 쉽다 |
+| 업무 절차를 단계별로 문서화할 수 있다 | Instructions보다 작은 단위로 관리할 수 있다 |
+| Tool 사용 전후의 판단 기준을 설명해야 한다 | "초안 작성 후 승인 요청" 같은 운영 규칙을 넣을 수 있다 |
+
+Skill이 맞지 않는 경우도 있습니다.
+
+| Skill로 부적합 | 더 적합한 구성 |
+|---|---|
+| 외부 API 호출, 메일 발송, 파일 저장 자체가 목적 | Tool |
+| 매번 참조해야 하는 문서, 정책, 데이터 | Knowledge |
+| 독립 Agent가 판단하고 검증해야 하는 전문 업무 | Connected agent |
+| Agent 전체의 역할, 톤, 금지선 | Instructions |
+
+## Skill과 Tool의 차이
+
+가장 자주 헷갈리는 지점입니다.
+
+| 구분 | Skill | Tool |
+|---|---|---|
+| 본질 | 어떻게 처리할지 알려주는 지침 | 외부 시스템에서 실제 행동을 실행하는 수단 |
+| 공식 문서 표현 | self-contained instructions / reusable capabilities | connectors, APIs, MCP servers, workflows 등 |
+| 예시 | "교육 안내메일은 이 구조로 작성하라" | Outlook 초안 생성, SharePoint 파일 저장, REST API 호출 |
+| 실패 원인 | description이 모호해서 호출되지 않음 | 인증, 권한, 파라미터, API 오류 |
+| 검증 위치 | Preview trace에서 Skill 실행 확인 | Preview trace에서 Tool 실행 결과 확인 |
+
+<Shot
+  src="/img/handson/business-finance-api/06-add-tool-pane.png"
+  alt="Copilot Studio 새 경험의 Add a tool 창"
+  caption="Tool은 외부 시스템에 연결되는 실행 수단입니다. Skill은 이 실행 전후의 업무 절차를 설명하는 지침에 가깝습니다."
+/>
+
+## Skill 파일 구조
+
+Skill은 Copilot Studio에서 직접 만들 수도 있고, Markdown 파일 또는 ZIP package로 업로드할 수도 있습니다.
+ZIP package는 `SKILL.md`를 포함해야 하며, 필요하면 scripts, templates, reference documents 같은 보조 파일을 함께 넣을 수 있습니다.
+
+```markdown
+---
+name: hrd-announcement-mail
+description: 교육 안내메일 초안이 필요할 때 사용한다. 교육명, 일정, 장소, 대상자, 준비물, 문의처를 바탕으로 제목과 본문을 작성한다.
+---
+
+당신은 HRD 교육 안내메일 작성 담당자입니다.
+
+## 입력
+- 교육명
+- 교육 일시
+- 장소 또는 접속 링크
+- 대상자
+- 준비물
+- 문의처
+
+## 처리 절차
+1. 교육명, 일시, 장소, 대상, 준비물, 문의처가 있는지 확인한다.
+2. 없는 값은 추측하지 말고 `[확인 필요]`로 표시한다.
+3. 정중하고 간결한 업무 메일 톤으로 제목과 본문을 작성한다.
+4. 실제 발송은 하지 않는다.
+5. 발송이 필요하면 사용자 승인 후 Outlook Tool을 사용해야 한다고 안내한다.
+
+## 출력
+1. 메일 제목
+2. 메일 본문
+3. 발송 전 확인사항
+```
+
+### description이 중요한 이유
+
+Skill의 `description`은 단순 메모가 아닙니다.
+오케스트레이션 런타임이 사용자의 요청과 대화 맥락을 보고 Skill을 호출할지 판단하는 핵심 단서입니다.
+
+| 약한 description | 더 나은 description |
+|---|---|
+| 메일 작성 | 교육 안내메일 초안이 필요할 때 사용한다. 교육명, 일정, 장소, 대상자, 준비물, 문의처를 바탕으로 제목과 본문을 작성한다. |
+| 보고서 정리 | 교육 종료 후 강사일지 초안이 필요할 때 사용한다. 진행 내용, 특이사항, 개선 의견, 후속 조치를 정리한다. |
+| 공지 생성 | 입과안내문 또는 교육 안내 페이지 초안이 필요할 때 사용한다. 교육 목적, 일정, 장소, 준비물, 사전 과제를 포함한다. |
+
+좋은 description은 최소한 `무엇을`, `언제`, `어떤 결과로`를 포함합니다.
+
+## Skill 기반 설계 순서
+
+현업 업무를 Skill 기반 새 경험으로 옮길 때는 아래 순서가 안정적입니다.
+
+<Step n={1} title="업무를 산출물 기준으로 나눈다">
+
+먼저 사용자의 요청을 기능명이 아니라 산출물로 나눕니다.
+
+| 요청 | 산출물 |
+|---|---|
+| 교육 운영 준비해줘 | 안내문, 안내메일, 리마인더, 조 편성표, 출석부, 강사일지 |
+| 회사 재무정보 조회해줘 | 회사 개요, 재무 요약, 비율 분석, 메일 초안 |
+| 주간 회의 정리해줘 | 요약, 결정사항, 액션 아이템, 후속 메일 |
+
+</Step>
+
+<Step n={2} title="각 산출물을 구성요소로 배치한다">
+
+아래 질문으로 구성요소를 정합니다.
+
+| 질문 | 배치 |
+|---|---|
+| Agent 전체 경계인가? | Instructions |
+| 근거 자료인가? | Knowledge |
+| 반복 작성 절차인가? | Skill |
+| 외부 실행인가? | Tool |
+| 별도 전문 판단인가? | Connected agent |
+
+</Step>
+
+<Step n={3} title="Instructions에는 전체 경계만 둔다">
+
+Instructions에는 Agent 전체 역할, 범위, 금지선, 승인 조건, 구성요소 호출 기준을 둡니다.
+산출물별 세부 양식까지 모두 넣으면 Instructions가 길어지고 유지보수가 어려워집니다.
+
+</Step>
+
+<Step n={4} title="반복 절차를 Skill로 만든다">
+
+Skill 하나는 가능한 한 하나의 업무 유형만 맡게 합니다.
+예를 들어 `announcement-mail`, `reminder-mail`, `instructor-log`를 하나의 거대한 Skill로 합치기보다 각각 분리하면 호출 조건과 테스트가 명확해집니다.
+
+</Step>
+
+<Step n={5} title="Tool 호출은 승인 조건과 함께 설계한다">
+
+메일 발송, 파일 저장, 외부 API 호출처럼 외부에 영향을 주는 작업은 Tool로 분리합니다.
+Skill에는 "초안 작성 후 확인 요청" 같은 절차를 넣고, 실제 실행은 사용자의 명시적 승인 뒤 Tool이 맡게 합니다.
+
+</Step>
+
+## Preview에서 검증하기
+
+Preview는 Agent를 만든 직후 가장 자주 쓰는 디버깅 화면입니다.
+공식 문서 기준으로 Preview에서는 대화 테스트, prompt suggestions, activity trace, conversation history, response feedback을 확인할 수 있습니다.
+
+Skill 기반 Agent에서는 특히 activity trace를 봐야 합니다.
+
+| 확인 항목 | 정상 기준 |
+|---|---|
+| Skill 호출 | 요청에 맞는 Skill이 실행된다 |
+| Knowledge 사용 | 답변에 필요한 근거 자료를 검색한다 |
+| Tool 실행 | 승인 조건에 맞을 때만 Tool을 호출한다 |
+| 오류 처리 | 인증, 권한, timeout, content moderation 오류가 trace에 드러난다 |
+
+<Shot
+  src="/img/handson/hrd-education-ops/06-group-agent-preview-validation.jpg"
+  alt="Copilot Studio Preview 탭에서 Agent 응답과 검증 결과를 확인하는 화면"
+  caption="Preview에서는 단일 요청을 넣고 응답, 근거, 실행 결과를 확인합니다. Skill이나 Tool이 기대대로 호출되지 않으면 Build 탭의 description과 Instructions를 조정합니다."
+/>
+
+## Evaluate와 Monitor까지 이어가기
+
+Preview에서 한 건이 성공해도 운영 준비가 끝난 것은 아닙니다.
+
+| 단계 | 목적 | 확인 질문 |
+|---|---|---|
+| Preview | 한 요청을 직접 디버깅 | 왜 이 Skill/Tool이 호출됐는가? |
+| Evaluate | 여러 테스트 대화로 품질 측정 | 변경 후 품질이 좋아졌는가, 나빠졌는가? |
+| Publish | 사용자에게 배포 | 필요한 채널과 권한이 준비됐는가? |
+| Monitor | 배포 후 활동 관찰 | 실패 세션, 오류, Tool 사용 패턴이 보이는가? |
+
+Evaluate는 수동 테스트를 반복 가능한 test set으로 바꾸는 단계입니다.
+Monitor는 publish 후에 사용할 수 있으며, 세션, 오류, 사용자 참여, 응답 품질, Tool 사용 같은 운영 지표를 확인하는 단계입니다.
+
+## 범용 설계 예시
+
+Skill 기반 설계는 HR, 재무, 영업, IT 지원 등 여러 업무에 같은 방식으로 적용할 수 있습니다.
+
+| 업무 영역 | Instructions | Knowledge | Skills | Tools |
+|---|---|---|---|---|
+| HR 교육운영 | 교육운영 범위와 승인 조건 | 교육정보, 참가자 명단, 운영 규정 | 안내문, 안내메일, 강사일지 | Outlook, SharePoint |
+| 재무 분석 | 투자 조언 금지, 근거 표시 | 재무분석 가이드, 샘플 재무표 | 요약 보고서, 비율 분석 | OpenDART REST API, CSV 저장 |
+| IT 지원 | 지원 범위와 escalation 조건 | FAQ, 장비 정책 | 장애 접수 요약, 사용자 안내문 | 티켓 생성, Teams 알림 |
+| 영업 제안 | 가격/법무 검토 경계 | 상품 설명, 제안서 템플릿 | 제안 메일, 미팅 요약 | CRM 조회, 메일 초안 |
+
+## 자주 생기는 오해
+
+| 오해 | 정리 |
+|---|---|
+| Skill은 API 실행 기능이다 | Skill은 지침이고, API 실행은 Tool이다 |
+| Instructions에 모든 규칙을 넣으면 된다 | 반복 절차는 Skill로 분리하는 편이 유지보수에 좋다 |
+| Tool/Skill은 trigger를 직접 정의해야 한다 | 새 경험에서는 Instructions, description, 대화 맥락을 바탕으로 오케스트레이션 런타임이 선택한다 |
+| Preview에서 성공하면 배포해도 된다 | 반복 케이스는 Evaluate로, 배포 후 문제는 Monitor로 확인해야 한다 |
+| Microsoft IQ를 켜면 모든 조직 데이터를 볼 수 있다 | 사용자 권한을 따르며, 접근 권한이 없는 데이터는 사용할 수 없다 |
+| New experience와 Classic experience는 나중에 바꾸면 된다 | 공식 문서 기준으로 서로 변환할 수 없다 |
+
+## 현재 공식 제한
+
+공식 quotas and limits 문서 기준으로 설계 시 아래 제한을 확인해야 합니다.
+
+| 항목 | 제한 |
+|---|---|
+| Instructions | Copilot agent 기준 8,000자 |
+| Knowledge sources | Agent당 500개 |
+| Skills | Agent당 100개 |
+| 파일 업로드 크기 | 512 MB |
+| Connector payload | public cloud plan 기준 5 MB |
+| Teams app created agent | Skills 사용에는 standalone Copilot Studio subscription 필요 |
+
+## 문서로 남겨야 할 설계 산출물
+
+Skill 기반 Agent를 만들 때 최소한 아래 내용을 문서로 남기면 유지보수가 쉬워집니다.
+
+| 산출물 | 내용 |
+|---|---|
+| Agent 목적 | 사용자, 업무 범위, 주요 산출물 |
+| Instructions 원문 | 역할, 금지선, 승인 조건, 구성요소 호출 기준 |
+| Skill 목록 | name, description, 입력, 출력, 테스트 질문 |
+| Knowledge 목록 | 파일/사이트/데이터 이름과 용도 |
+| Tool 목록 | 실행 조건, 필요한 연결, 승인 조건 |
+| Preview 테스트 | 성공/실패 질문과 trace 확인 결과 |
+| Evaluate 테스트 세트 | 반복 검증할 대표 대화 |
+
+## 다음으로
+
+- [5. Classic과 무엇이 다른가](/docs/concepts/classic-agent) — 새 경험을 선택하기 전에 Classic experience와의 차이, 전환 불가 조건을 확인합니다.
+
+## 공식 문서
+
+- [Agents overview - new experience](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview)
+- [Classic vs. new agent experience](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/classic-vs-new)
+- [Build an agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/build-overview)
+- [Configure agent details and instructions](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-instructions)
+- [Skills overview for agents](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-overview)
+- [Create a skill for an agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-create)
+- [Add an existing skill to an agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-add-existing)
+- [Manage and delete skills in an agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-manage)
+- [Add tools and skills to an agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-skills-legacy)
+- [Available tools for agents](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-available)
+- [Knowledge overview for agents](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-copilot-studio)
+- [Microsoft IQ overview for agents](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/use-microsoft-iq)
+- [Memory overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-overview)
+- [Preview and test an agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/preview-overview)
+- [Use the activity trace to debug your agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-activity-trace)
+- [Evaluate an agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-intro)
+- [Publish overview for agents](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/publication-fundamentals-publish-channels)
+- [Monitor an agent overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/analytics-overview)
+- [Copilot Studio quotas and limits](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas)

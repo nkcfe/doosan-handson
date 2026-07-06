@@ -1,0 +1,96 @@
+---
+title: 00. 준비물과 더미데이터 확인
+slug: /agents/hrd-education-ops/hands-on/prerequisites
+description: HRD 교육운영 데모 에이전트 구축 전에 필요한 환경, 더미데이터, SharePoint 저장 위치를 확인합니다.
+displayed_sidebar: handsOnSidebar
+---
+
+# 00. 준비물과 더미데이터 확인
+
+이 단계에서는 Copilot Studio에서 Agent를 만들기 전에 필요한 계정, 데이터, 저장 위치를 확인합니다.
+준비물이 정리되어 있으면 이후 단계에서 화면 작업만 순서대로 진행할 수 있습니다.
+
+## 필요한 권한
+
+| 항목 | 필요 여부 | 확인 기준 |
+|---|---|---|
+| Copilot Studio 새 경험 접근 | 필수 | Agent 생성 화면에 접근 가능 |
+| SharePoint 사이트 접근 | 필수 | `doosan_demo` 사이트의 문서 라이브러리 접근 가능 |
+| Outlook connector 접근 | 필수 | Outlook Tool 추가 화면에서 연결 계정 선택 가능 |
+| 파일 업로드 권한 | 필수 | Knowledge 파일을 Agent에 업로드 가능 |
+| Publish 권한 | 권장 | Preview 검증 후 게시 가능 |
+
+## 기본 저장 위치
+
+실습에서는 아래 SharePoint 위치를 기본값으로 사용합니다.
+
+| 항목 | 값 |
+|---|---|
+| 사이트 주소 | `https://weplanetwepla.sharepoint.com/sites/doosan_demo` |
+| 문서 라이브러리 | `Shared Documents` |
+| 상위 폴더 | `HDR_DEMO` |
+| 교육별 폴더 규칙 | `HDR_DEMO/HRD-Agent-Demo/{교육명}-{교육일자}` |
+
+<Shot
+  src="/img/handson/hrd-education-ops/07-sharepoint-hdr-demo-folder.jpg"
+  alt="SharePoint doosan_demo 사이트의 HDR_DEMO 폴더에 데모 파일이 업로드된 화면"
+  caption="실습 기본 저장 위치인 SharePoint `HDR_DEMO` 폴더입니다. Knowledge 파일과 샘플 산출물을 한 곳에서 확인할 수 있습니다."
+/>
+
+## Knowledge 파일
+
+아래 8개 파일을 사용합니다.
+
+```text
+doosan-agents/agents/hrd-education-ops-assets/knowledge/
+```
+
+| 파일 | 역할 |
+|---|---|
+| `education-info.md` | 2026년 3분기 신입 OJT 더미 교육 기본정보 |
+| `participants.csv` | 더미 참가자 20명 |
+| `notice-template.md` | 입과안내와 안내메일 작성 기준 |
+| `grouping-policy.md` | 조 편성 정책 |
+| `group-assignment-runbook.md` | 조 편성 입력/출력 계약과 검증 기준 |
+| `instructor-log-template.md` | 강사일지 양식 |
+| `operation-rules.md` | 더미데이터 사용과 승인 기준 |
+| `sharepoint-outlook-runbook.md` | SharePoint/Outlook Tool 실행 순서 |
+
+## 샘플 산출물
+
+Tool 연결 전에도 완성 결과를 확인할 수 있도록 샘플 산출물이 준비되어 있습니다.
+
+```text
+doosan-agents/agents/hrd-education-ops-assets/sample-output/
+```
+
+| 파일 | 용도 |
+|---|---|
+| `01_admission-guide.html` | 입과안내 페이지 샘플 |
+| `02_announcement-mail.md` | 안내메일 초안 샘플 |
+| `03_reminder-mail.md` | 리마인더 초안 샘플 |
+| `04_attendance-sheet.csv` | 출력용 출석부 샘플 |
+| `05_group-assignment.csv` | 조 편성표 샘플 |
+| `06_instructor-log.md` | 강사일지 초안 샘플 |
+
+## 데이터 사용 기준
+
+이 데모는 더미데이터만 사용합니다.
+실제 임직원 정보, 실제 교육 자료, 실제 메일 수신자를 추정하거나 생성하지 않습니다.
+
+| 항목 | 기준 |
+|---|---|
+| 참가자 | `participants.csv`의 더미 참가자만 사용 |
+| 이메일 | `example.com` 도메인만 사용 |
+| 모르는 값 | `[확인 필요]`로 표시 |
+| 메일 발송 | 기본은 초안 생성, 발송은 명시적 승인 후 실행 |
+| 파일 공유 | 공유 대상과 링크 범위를 확인한 뒤 실행 |
+
+## 완료 기준
+
+- Copilot Studio 새 경험에 접속할 수 있습니다.
+- SharePoint `HDR_DEMO` 폴더에 접근할 수 있습니다.
+- Knowledge 파일 8개와 샘플 산출물 6개의 위치를 확인했습니다.
+- 데모에서 실제 개인정보를 사용하지 않는다는 기준을 확인했습니다.
+
+다음 단계: [01. 오케스트레이터 Agent 만들기](/docs/agents/hrd-education-ops/hands-on/create-orchestrator)

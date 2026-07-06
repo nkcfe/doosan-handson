@@ -1,0 +1,6 @@
+log_type,row_id,user_id,recipient_domain,attachment_name,policy_name,result,url_category,approved_device,event_at
+Mail,M-001,dummy-u01,external-example.com,핵심기술_도면.xlsx,,,,,2026-07-01T09:12:00
+Mail,M-002,dummy-u01,internal.example,교육자료.pdf,,,,,2026-07-01T10:22:00
+DLP,D-001,dummy-u01,,영업비밀_원가표.xlsx,confidential outbound,blocked,,,2026-07-02T14:30:00
+USB,U-001,dummy-u01,,설계도면.zip,,,,false,2026-07-03T17:45:00
+Web,W-001,dummy-u01,,,,,personal cloud,,2026-07-04T11:05:00

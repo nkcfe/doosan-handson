@@ -1,0 +1,74 @@
+---
+title: 10. 조 편성 Agent Knowledge / 검증 기준 넣기
+slug: /agents/hrd-education-ops/hands-on/group-agent-knowledge-validation
+description: 조 편성 Agent에 참가자 명단, 조 편성 정책, 검증 Runbook을 업로드하고 Preview로 검증합니다.
+displayed_sidebar: handsOnSidebar
+---
+
+# 10. 조 편성 Agent Knowledge / 검증 기준 넣기
+
+조 편성 Agent는 Instructions만으로 동작하지 않습니다.
+참가자 명단, 조 편성 정책, 검증 기준을 Knowledge로 갖고 있어야 오케스트레이터가 신뢰할 수 있는 결과를 반환할 수 있습니다.
+
+## 업로드할 Knowledge
+
+| 파일 | 역할 |
+|---|---|
+| `participants.csv` | 더미 참가자 20명 |
+| `grouping-policy.md` | 부서 분산, 직무 혼합, 조별 인원 균형 기준 |
+| `group-assignment-runbook.md` | 입력 계약, 처리 알고리즘, 검증 리포트, CSV 출력 형식 |
+
+## 검증 기준
+
+| 항목 | 통과 기준 |
+|---|---|
+| 총원 일치 | 입력 인원과 배정 인원이 같아야 함 |
+| 중복 배정 | 같은 참가자가 두 번 이상 배정되지 않아야 함 |
+| 누락자 | 입력 명단의 모든 참가자가 배정되어야 함 |
+| 조별 인원 | 조별 인원 차이가 1명 이하여야 함 |
+| 부서 분산 | 같은 부서가 한 조에 과도하게 몰리지 않아야 함 |
+| 직무 혼합 | 같은 직무 계열만 한 조에 모이지 않아야 함 |
+
+## Preview 테스트
+
+조 편성 Agent Preview에 아래 질문을 입력합니다.
+
+```text
+2026년 3분기 신입 OJT 참가자 20명을 4개 조로 편성해줘.
+부서가 최대한 섞이게 하고, 조별 인원은 균등하게 맞춰줘.
+검증 리포트와 CSV 저장용 데이터도 같이 보여줘.
+```
+
+<Shot
+  src="/img/handson/hrd-education-ops/06-group-agent-preview-validation.jpg"
+  alt="조 편성 Agent Preview에서 검증 리포트와 CSV 저장용 데이터가 나온 화면"
+  caption="조 편성 Agent Preview. 결과 표, 편성 근거, 검증 리포트, CSV 저장용 데이터가 함께 나와야 합니다."
+/>
+
+## 기대 결과
+
+| 결과 | 확인 기준 |
+|---|---|
+| 조 편성표 | 4개 조, 각 5명 |
+| 편성 근거 | 부서 분산과 직무 혼합 기준 설명 |
+| 검증 리포트 | 총원, 중복, 누락, 조별 인원, 부서 분산, 직무 혼합 통과 |
+| CSV 저장용 데이터 | SharePoint 파일 생성에 사용할 수 있는 CSV 형식 |
+| Citations | `participants.csv`, `grouping-policy.md` 등 근거 파일 표시 |
+
+## 실패 시 조정 기준
+
+| 증상 | 조정 방법 |
+|---|---|
+| 같은 사람이 두 번 나옴 | Instructions의 중복 배정 금지 기준을 더 명확히 씁니다. |
+| 일부 참가자가 빠짐 | 출력 전 총원 검증 기준을 강조합니다. |
+| 조별 인원이 다름 | 조별 인원 차이 1명 이하 기준을 추가합니다. |
+| 부서가 한 조에 몰림 | `grouping-policy.md`의 부서 분산 기준을 확인합니다. |
+
+## 완료 기준
+
+- 조 편성 Agent에 3개 Knowledge가 업로드되었습니다.
+- Preview에서 조 편성표와 검증 리포트가 생성되었습니다.
+- CSV 저장용 데이터가 함께 생성되었습니다.
+
+이전 단계: [09. 조 편성 Agent 만들기](/docs/agents/hrd-education-ops/hands-on/create-group-agent)  
+다음 단계: [11. 출석부 Agent 연결 기준](/docs/agents/hrd-education-ops/hands-on/attendance-agent)

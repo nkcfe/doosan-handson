@@ -1,0 +1,54 @@
+---
+id: concept-canonical-structure
+title: 6. 정석 구조
+slug: /concepts/canonical-structure
+description: 오케스트레이터(Instructions) + Knowledge + Tools/Flows + 하위 절차로 이루어진 두산 팀 Agent의 공통 골격을 정리합니다.
+displayed_sidebar: conceptsSidebar
+---
+
+import Admonition from '@theme/Admonition';
+
+# 6. 정석 구조 — 오케스트레이터 골격
+
+두산 9개 팀의 업무는 겉모습은 달라도 뼈대가 같습니다. **오케스트레이터 하나가 사용자 요청을 받아, Knowledge를 근거로, 하위 절차(Tools/Flows) 중 하나를 골라 실행**합니다. 이 골격을 먼저 익히면 어느 팀 Agent를 봐도 구조를 빠르게 읽을 수 있습니다.
+
+## 골격
+
+```
+팀 Agent (오케스트레이터)
+├── Instructions   사용자 요청 의도 → 하위 절차 중 적절한 것 선택·실행
+├── Knowledge      팀 표준 양식·문구 규칙·업무 규정 (grounding)
+├── 하위 절차 (Tools/Flows/Child/Connected agent)
+│   ├── 절차 A   문서·산출물 생성
+│   ├── 절차 B   메일/메시지 발송
+│   └── 절차 C   기존에 이미 만든 Agent 재사용
+└── 게시          Teams / 웹 채널
+```
+
+| 계층 | 역할 |
+|---|---|
+| 오케스트레이터(Instructions) | "어떤 요청이 오면 어떤 절차를 쓴다"를 자연어로 정의. 사용자에게 직접 응답하는 유일한 지점 |
+| Knowledge | 표준 양식, 톤·문구 규칙, 팀 업무 규정 — 오케스트레이터와 하위 절차가 공유하는 근거 |
+| Tools/Flows | 정해진 산출물을 만들거나 발송하는 실행 수단 (Outlook, SharePoint 등 커넥터 기반) |
+| 하위 절차 | 실제 업무 단위. 성격에 따라 Tool/Child agent/Connected agent 중 하나로 구현 (자세한 기준은 [멀티에이전트 오케스트레이션](/docs/concepts/multi-agent-orchestration) 참고) |
+
+## 공통 아키타입: "문서 → 추출 → 산출물"
+
+두산 9개 팀이 공유하는 업무 패턴은 대부분 다음 세 단계로 요약됩니다.
+
+| 단계 | 내용 | 예시 (HRD 교육운영) |
+|---|---|---|
+| ① 문서 입력 | 사람이 가진 원본 정보를 Agent에 전달 | 교육명·일시·장소·대상 메타, 참가자 명단 |
+| ② 추출/판단 | Knowledge·Instructions를 근거로 무엇을 할지 정리 | 어떤 안내문 양식을 쓸지, 몇 개 조로 나눌지 |
+| ③ 산출물 | 실제 파일/메일/기록으로 변환 | 안내문 파일, 발송 메일, 조편성표, 출석부, 강사일지 |
+
+이 아키타입 위에서 팀마다 다른 것은 "①에 무엇이 들어오는지"와 "③이 몇 종류인지"뿐입니다. HRD 교육운영 팀은 이 골격을 6개의 절차(안내파일·안내메일·리마인더·조편성·출석부·강사일지)로 구체화했습니다.
+
+<Admonition type="info" title="정석 구조를 먼저 그리는 이유">
+절차를 Copilot Studio에 바로 만들기 시작하면 "이 판단은 오케스트레이터가 하나, 하위 절차가 하나"가 뒤섞이기 쉽습니다. Instructions / Knowledge / Tools / 하위 절차를 표로 먼저 나눠보고 시작하면 저작 중 혼란이 줄어듭니다.
+</Admonition>
+
+## 다음으로
+
+- [7. Skills로 능력 확장](/docs/concepts/skills) — 하위 절차를 재사용 가능한 스킬로 모듈화하는 방법
+- [8. 멀티에이전트 오케스트레이션](/docs/concepts/multi-agent-orchestration) — 하위 절차를 Tool·Child agent·Connected agent 중 무엇으로 구현할지 결정하는 기준

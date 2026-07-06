@@ -1,0 +1,101 @@
+---
+title: 03. Knowledge 업로드하기
+slug: /agents/hrd-education-ops/hands-on/upload-knowledge
+description: HRD 교육운영 Agent Demo에 교육 정보, 참가자 명단, 운영 기준 Knowledge 파일을 업로드합니다.
+displayed_sidebar: handsOnSidebar
+---
+
+# 03. Knowledge 업로드하기
+
+Knowledge는 Agent가 답변을 만들 때 참조하는 기준 자료입니다.
+긴 Instructions에 모든 내용을 넣지 않고, 교육정보, 참가자 명단, 조 편성 기준, Tool 실행 기준을 파일로 분리합니다.
+
+## Knowledge 참조 방식
+
+Copilot Studio에서 Knowledge는 Instructions 안에서 파일을 직접 여는 방식이 아닙니다.
+Agent가 사용자 요청을 해석한 뒤, 연결된 Knowledge 소스 중 관련 내용을 검색해 답변의 근거로 사용합니다.
+
+따라서 Knowledge 파일을 업로드하는 것만으로는 충분하지 않습니다.
+Instructions에 아래 기준이 함께 들어가야 합니다.
+
+| Instructions에 명시할 기준 | 이유 |
+|---|---|
+| 어떤 업무에서 어떤 파일을 우선 볼지 | Agent가 관련 없는 Knowledge를 섞지 않게 하기 위해 |
+| Knowledge에 없는 값은 만들지 말 것 | 참가자, 이메일, 일정 같은 값을 추정하지 않게 하기 위해 |
+| 사용자 입력과 Knowledge가 충돌할 때 처리 방식 | 변경 요청을 반영하되 충돌 내용을 확인하게 하기 위해 |
+| 최종 답변에 사용한 파일명을 표시할 것 | 데모에서 grounding 여부를 확인하기 위해 |
+
+이 데모에서는 [02. Instructions 작성하기](/docs/agents/hrd-education-ops/hands-on/write-instructions)의 `Knowledge 참조 규칙`이 이 역할을 합니다.
+
+## 업로드할 파일
+
+아래 8개 파일을 업로드합니다.
+
+```text
+doosan-agents/agents/hrd-education-ops-assets/knowledge/
+```
+
+| 파일 | Agent가 사용하는 방식 |
+|---|---|
+| `education-info.md` | 교육명, 일시, 장소, 대상, 담당자, 문의처 확인 |
+| `participants.csv` | 참가자 20명과 이메일 확인 |
+| `notice-template.md` | 안내문과 안내메일 문체/항목 확인 |
+| `grouping-policy.md` | 조 편성 기준 확인 |
+| `group-assignment-runbook.md` | 조 편성 Agent 출력 계약 확인 |
+| `instructor-log-template.md` | 강사일지 항목 확인 |
+| `operation-rules.md` | 더미데이터와 승인 기준 확인 |
+| `sharepoint-outlook-runbook.md` | SharePoint/Outlook 실행 순서 확인 |
+
+## 화면 작업
+
+<Step n={1} title="Knowledge 영역 열기">
+
+Build 화면 오른쪽 패널에서 `Knowledge` 영역의 추가 버튼을 선택합니다.
+
+✅ 확인: 파일 업로드 또는 지식 소스 추가 화면이 열리면 정상입니다.
+
+</Step>
+
+<Step n={2} title="파일 업로드">
+
+위 8개 파일을 선택해 업로드합니다.
+업로드 순서는 중요하지 않지만, 참가자 명단과 운영 기준 파일이 모두 포함되어야 합니다.
+
+✅ 확인: Knowledge 목록에 업로드한 파일명이 표시되면 정상입니다.
+
+</Step>
+
+<Step n={3} title="업로드 목록 확인">
+
+Copilot Studio 화면에서는 파일이 많을 경우 일부 Knowledge가 `+3`처럼 접혀 보일 수 있습니다.
+목록을 펼쳐 8개 파일이 모두 들어갔는지 확인합니다.
+
+<Shot
+  src="/img/handson/hrd-education-ops/01-hrd-agent-build.jpg"
+  alt="HRD 교육운영 Agent Demo의 Knowledge 목록이 보이는 Build 화면"
+  caption="Knowledge 목록에 `group-assignment-runbook.md`, `education-info.md`, `operation-rules.md` 등이 보이는지 확인합니다."
+/>
+
+✅ 확인: 8개 Knowledge 파일이 모두 연결되어 있으면 정상입니다.
+
+</Step>
+
+## Knowledge 사용 기준
+
+| 질문 | Agent가 참조해야 할 파일 |
+|---|---|
+| 교육명, 일정, 장소가 필요한가? | `education-info.md` |
+| 참가자 이름과 이메일이 필요한가? | `participants.csv` |
+| 안내문 또는 메일 문체가 필요한가? | `notice-template.md` |
+| 조 편성 기준이 필요한가? | `grouping-policy.md`, `group-assignment-runbook.md` |
+| 파일 저장 위치가 필요한가? | `sharepoint-outlook-runbook.md` |
+| 실제 발송 가능 여부가 필요한가? | `operation-rules.md` |
+
+## 완료 기준
+
+- Knowledge 파일 8개가 업로드되었습니다.
+- Agent가 `participants.csv`와 `education-info.md`를 참조할 수 있습니다.
+- SharePoint/Outlook 실행 기준 파일이 포함되어 있습니다.
+
+이전 단계: [02. Instructions 작성하기](/docs/agents/hrd-education-ops/hands-on/write-instructions)  
+다음 단계: [04. Skill 구조 이해하기](/docs/agents/hrd-education-ops/hands-on/skill-overview)

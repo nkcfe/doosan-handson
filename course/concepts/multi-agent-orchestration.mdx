@@ -1,0 +1,74 @@
+---
+id: concept-multi-agent
+title: 8. 멀티에이전트 오케스트레이션
+slug: /concepts/multi-agent-orchestration
+description: Tool/Action, Child agent, Connected agent 중 무엇을 언제 쓰는지 모델링 기준을 정리하고 HRD 핸즈온으로 연결합니다.
+displayed_sidebar: conceptsSidebar
+---
+
+import Admonition from '@theme/Admonition';
+
+# 8. 멀티에이전트 오케스트레이션
+
+[정석 구조](/docs/concepts/canonical-structure)에서 하위 절차는 하나의 오케스트레이터 아래 여러 개가 붙습니다. 이때 각 절차를 **Tool/Action**, **Child agent**, **Connected agent** 중 무엇으로 구현할지가 설계의 핵심 갈림길입니다.
+
+## 단일 에이전트 우선 원칙
+
+복잡도를 더하기 전에 먼저 확인합니다. 아래 신호가 없다면 굳이 나누지 말고 하나의 에이전트 안에서 Knowledge·Tools를 늘리는 것이 우선입니다.
+
+| 신호 | 설명 |
+|---|---|
+| 판단 성격이 다르다 | 정해진 산출물 생성인지, 독립적인 규칙 판단이 필요한지 |
+| Owner가 다르다 | 절차를 관리하는 담당자·팀이 다르다 |
+| 이미 만들어진 Agent가 있다 | 다른 곳에서 이미 구현·배포된 기능을 재사용해야 한다 |
+
+## 오케스트레이션 모델링 결정 (핵심 기준)
+
+하위 절차의 **성격**에 따라 구현체를 고릅니다.
+
+| 성격 | 정석 구현체 | 이유 |
+|---|---|---|
+| 정해진 산출물 생성·발송 (판단 최소) | **Tool / Action**(Flow) | 입력이 정해져 있고 분기가 거의 없음 — Outlook 발송, 문서 생성처럼 결정론적 실행 |
+| 독립 추론/규칙 판단이 필요 | **Child agent** | main agent 안에 내장되지만, 자체 판단 로직(예: 균형 편성 규칙)이 필요해 별도 추론 단위로 분리 |
+| 이미 만들어진 별도 에이전트 | **Connected agent**(A2A) | 독립적으로 게시된 기존 Agent를 그대로 재사용 — 대화 기록도 함께 전달됨 |
+
+HRD 교육운영 파일럿은 이 기준을 그대로 6개 절차에 적용했습니다.
+
+| 절차 | 성격 | 구현체 |
+|---|---|---|
+| 안내파일 생성 | 문서 생성 | Tool(Action) |
+| 안내메일 발송 | Outlook 발송 Flow | Tool(Action) |
+| 리마인더 메일 발송 | Outlook 발송 Flow | Tool(Action) |
+| 조 편성 | 편성 로직에 판단 필요 | Child agent |
+| 출석부 생성 | 기존 구현 재사용 | Connected agent(A2A) |
+| 강사일지 생성 | 문서 생성 | Tool(Action) |
+
+<Admonition type="tip" title="Tool vs Child agent, 헷갈릴 때">
+"입력 → 정해진 산출물"로 한 줄 요약이 되면 Tool/Action입니다. "상황에 따라 다르게 판단해야 한다"가 붙는 순간 Child agent를 검토하세요.
+</Admonition>
+
+## Connected agent 제약과 응답 억제
+
+| 원칙 | 설명 |
+|---|---|
+| Single-response | 오케스트레이터만 사용자에게 직접 응답합니다 |
+| 하위 응답 억제 | 하위 Agent의 Instructions에 "사용자에게 직접 응답하지 말 것"을 명시해, 결과만 오케스트레이터로 반환하게 합니다 |
+| 명확한 description | 각 Connected agent의 설명을 구별되게 작성해야 라우팅 정확도가 올라갑니다 |
+
+<Admonition type="warning" title="main agent는 동시에 다른 곳의 connected agent가 될 수 없다">
+Copilot Studio에서 main agent로 쓰이는 Agent는 동시에 다른 main agent의 connected agent로 사용할 수 없습니다. 재사용 구조를 그릴 때 이 제약을 먼저 확인하세요.
+</Admonition>
+
+## 성능 가이드
+
+main agent가 가진 선택지(Tools + Topics + Connected agents 합계)가 **30~40개를 넘으면** 오케스트레이션 정확도가 떨어질 수 있습니다. 이 범위에 가까워지면 도메인 분리를 검토합니다.
+
+## 다음으로
+
+- [9. 좋은 에이전트의 기준과 흔한 실수](/docs/concepts/good-agent) — 구조를 잡았다면, 사용자가 믿고 쓰는 에이전트로 만드는 품질 기준
+
+## 실제로 만들어보기
+
+위 기준(Tool / Child agent / Connected agent)이 실제 Copilot Studio 화면에서 어떻게 구성되는지는 HRD 교육운영 Agent 핸즈온에서 오케스트레이터부터 6개 하위 절차까지 단계별로 직접 만들어보며 확인합니다.
+
+→ [HRD 교육운영 데모 에이전트 실습](/docs/agents/hrd-education-ops)

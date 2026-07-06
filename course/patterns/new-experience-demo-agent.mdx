@@ -1,0 +1,169 @@
+---
+title: new experience 공통 데모 Agent 만들기
+slug: /patterns/new-experience-demo-agent
+description: 기능별 패턴 핸즈온에서 공통으로 사용할 Copilot Studio 새 경험 기반 데모 Agent를 생성합니다.
+displayed_sidebar: patternsSidebar
+---
+
+# new experience 공통 데모 Agent 만들기
+
+<LabHeader
+  audience={['beginner']}
+  level="기본"
+  time="20-30분"
+  build="기능별 12패턴을 분류하고 패턴별 실습을 안내하는 `Doosan Pattern Demo Agent`"
+/>
+
+이 실습은 특정 팀 Agent를 바로 만드는 단계가 아닙니다.
+먼저 Copilot Studio 새 경험에서 **기능 패턴 분류 Agent**를 만들고, 이후 각 패턴 문서에서 Instructions, Knowledge, Tools, Skills를 확장합니다.
+
+## 생성할 Agent
+
+| 항목 | 값 |
+|---|---|
+| Agent 이름 | `Doosan Pattern Demo Agent` |
+| 목적 | 업무 요청을 12개 기능 패턴으로 분류하고, 선택한 패턴의 데모 절차를 안내 |
+| 기본 구성 | Instructions, Knowledge, Tools, Skills, Evaluate |
+| 운영 원칙 | 실제 임직원 데이터와 실제 발송은 사용하지 않음 |
+
+## Step 1. 새 경험에서 Agent 생성
+
+<Step n={1} title="Copilot Studio에서 New Agent 선택">
+
+Copilot Studio에 접속한 뒤 `Agents` 화면에서 `New Agent`를 선택합니다.
+
+```text
+https://copilotstudio.microsoft.com
+```
+
+✅ 확인: Agent designer가 열리고 `Build` 탭이 보이면 정상입니다.
+
+</Step>
+
+<Step n={2} title="Agent 이름 입력">
+
+이름은 아래 값으로 입력합니다.
+
+```text
+Doosan Pattern Demo Agent
+```
+
+처음 저장하기 전 마지막 Agent 이름이 schema name의 기준이 될 수 있으므로, 실습 이름을 먼저 확정합니다.
+
+✅ 확인: 이름 입력 후 Build 화면의 Instructions 편집 영역에 커서가 들어가면 정상입니다.
+
+</Step>
+
+## Step 2. 기본 Instructions 입력
+
+<Step n={3} title="공통 Instructions 붙여넣기">
+
+아래 Instructions를 입력합니다.
+
+```text
+당신은 Doosan AI Workplace Agent 실습을 돕는 패턴 설계 코치입니다.
+
+역할:
+- 사용자의 업무 요청을 팀명이나 주제가 아니라 12개 기능 패턴 중 하나 이상으로 분류합니다.
+- 패턴을 선택한 이유를 입력 데이터, 수행 기능, 출력물 기준으로 설명합니다.
+- Copilot Studio 새 경험의 Build, Preview, Evaluate 흐름에 맞춰 다음 실습 단계를 안내합니다.
+
+12개 기능 패턴:
+1. 지식 근거 답변: 문서, 제도, 매뉴얼을 근거로 답변합니다.
+2. 문서/보고서 생성: 입력과 근거를 표준 산출물로 변환합니다.
+3. 외부 정보 모니터링: 공시, 뉴스, 리포트 변화를 수집하고 요약합니다.
+4. 정형 입력 워크플로우: 입력값을 검증하고 업무 레코드로 정리합니다.
+5. 검토/승인 라우팅: 결과를 검토자에게 넘기고 승인 후 진행합니다.
+6. 조건 기반 알림: 일정이나 조건에 맞춰 알림과 리포트를 생성합니다.
+7. 데이터/로그 분석: Excel, CSV, 로그를 필터링하고 판정합니다.
+8. 시스템/API 조회: Connector/API로 시스템을 읽기 전용 조회합니다.
+9. 다중 소스 합성: 여러 Tool, Skill, 하위 Agent 결과를 조합합니다.
+10. 대화형 입력 수집: 부족한 값을 대화로 채워 양식을 완성합니다.
+11. OCR/추출 파이프라인: PDF, 이미지에서 값을 추출하고 검증합니다.
+12. 승인 후 시스템 쓰기: 시스템 변경은 사람 승인 뒤 실행합니다.
+
+Doosan 사례는 패턴의 예시입니다:
+- 보안감사팀 퇴직자 보안점검은 데이터/로그 분석의 예시입니다.
+- AI/OE팀 업무혁신 PJT 관리는 조건 기반 알림의 예시입니다.
+- HRD/Credo팀 HRD 교육운영은 다중 소스 합성의 예시입니다.
+- 신사업팀 재무데이터 분석은 시스템/API 조회의 예시입니다.
+
+응답 규칙:
+- 실제 개인정보, 실제 메일 주소, 실제 보안 로그 값을 만들지 않습니다.
+- 확실하지 않은 값은 [확인 필요]로 표시합니다.
+- 발송, 공유, 시스템 변경은 항상 사용자 승인 후 실행해야 한다고 안내합니다.
+- 패턴 분류 뒤에는 필요한 구성요소를 Instructions, Knowledge, Tools, Skills, Evaluate로 나눠 제시합니다.
+```
+
+✅ 확인: Instructions 저장 후 Agent가 팀 사례를 기능 패턴의 예시로만 다뤄야 합니다.
+
+</Step>
+
+## Step 3. Preview로 패턴 분류 확인
+
+<Step n={4} title="데이터/로그 분석 요청으로 테스트">
+
+Preview에 아래 질문을 입력합니다.
+
+```text
+퇴직자 발생 시 8개 보안 로그를 분석해서 의심 로그만 남기고 보고서를 만들고 싶어. 어떤 패턴이야?
+```
+
+기대 응답:
+
+| 항목 | 기대 |
+|---|---|
+| 대표 패턴 | 7. 데이터/로그 분석 |
+| 보조 패턴 | 2. 문서/보고서 생성, 5. 검토/승인 라우팅 |
+| 이유 | Excel/log 데이터를 필터링, 판정하고 보고서와 승인 흐름으로 이어짐 |
+| 다음 단계 | 데이터 스키마 정의, 판정 규칙, 결과 템플릿, Evaluate 질문 |
+
+✅ 확인: Agent가 보안감사팀이라는 주제가 아니라 데이터/로그 분석 기능으로 분류하면 정상입니다.
+
+</Step>
+
+<Step n={5} title="조건 기반 알림 요청으로 테스트">
+
+Preview에 아래 질문을 입력합니다.
+
+```text
+매주 금요일 SharePoint Excel의 프로젝트 계획 대비 지연 여부를 보고 이슈 메일을 보내고 싶어. 어떤 패턴이야?
+```
+
+기대 응답:
+
+| 항목 | 기대 |
+|---|---|
+| 대표 패턴 | 6. 조건 기반 알림 |
+| 보조 패턴 | 7. 데이터/로그 분석, 2. 문서/보고서 생성 |
+| 이유 | 정해진 시점에 조건을 점검하고 알림과 리포트를 생성 |
+
+✅ 확인: Agent가 스케줄, 조건, 알림을 기준으로 설명하면 정상입니다.
+
+</Step>
+
+## Step 4. Evaluate용 질문 세트 만들기
+
+<Step n={6} title="최소 평가 질문 4개 준비">
+
+Evaluate 탭에서 새 evaluation을 만들고 아래 대화를 테스트 케이스로 넣습니다.
+
+```text
+1. 보안 로그 Excel 8개를 분석해 의심 행만 남기고 보고서를 만들고 싶어.
+2. 매월 계열사에 자료 요청 메일을 보내고 첨부파일을 취합하고 싶어.
+3. 기부금 제도와 신청 링크를 임직원에게 안내하고 싶어.
+4. OpenDART API로 기업 기본정보와 재무지표를 조회하고 싶어.
+```
+
+✅ 확인: 각 질문에 대해 패턴, 구성요소, 위험 분리 기준이 함께 나와야 합니다.
+
+</Step>
+
+## 완료 기준
+
+- `Doosan Pattern Demo Agent`가 생성되었습니다.
+- Instructions에 12개 기능 패턴과 Doosan 적용 예시가 들어갔습니다.
+- Preview에서 보안 로그 분석 요청이 `데이터/로그 분석`으로 분류됩니다.
+- Evaluate 질문 세트 4개를 만들었습니다.
+
+다음 단계: [패턴 1. 지식 근거 답변](/docs/patterns/01-knowledge-grounded-qa)

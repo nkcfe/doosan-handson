@@ -1,0 +1,80 @@
+---
+id: business-finance-api
+title: 신사업 커스텀 커넥터 실습
+slug: /business-finance-api
+description: OpenDART 외부 REST API를 Copilot Studio 커스텀 커넥터/REST API Tool로 등록하고 Agent에서 호출하는 신사업 실습입니다.
+displayed_sidebar: businessFinanceSidebar
+---
+
+# 신사업 커스텀 커넥터 실습
+
+<LabHeader
+  level="심화"
+  time="35-45분"
+  build="OpenDART 외부 REST API를 OpenAPI 명세로 등록하고 Agent 도구 호출까지 검증하는 신사업 커스텀 커넥터 실습"
+/>
+
+이 3번 과정은 HRD 교육운영 실습과 분리된 **커스텀 커넥터 실습**입니다.
+목표는 재무분석 결과물을 먼저 크게 만드는 것이 아니라, 비개발 현업자가 “외부 REST API를 어떻게 Agent 도구로 붙이는지”를 이해하는 것입니다.
+
+이번 실습은 [Easy Copilot Lab S4 커스텀 커넥터](https://microsoft.github.io/easycopilotlab/docs/s04-custom-connector.html)의 흐름을 신사업팀 OpenDART 예시로 바꾼 구성입니다.
+
+```text
+[1] 외부 REST API 선정: OpenDART 기업개황 조회
+    ↓
+[2] Copilot에게 OpenAPI 명세 작성 요청
+    ↓
+[3] OpenAPI 명세로 커스텀 커넥터 등록
+    ↓
+[4] Copilot Studio Agent에 Connector Tool 추가
+    ↓
+[5] 인터넷 검색 / 일반 지식 응답 끄기
+    ↓
+[6] Preview에서 실제 도구 호출 여부 확인
+```
+
+## 이 과정에서 만들 것
+
+| 항목 | 내용 |
+|---|---|
+| 대상 API | OpenDART `기업개황` API |
+| 요청 방식 | `GET https://opendart.fss.or.kr/api/company.json` |
+| 인증 | API key, query parameter `crtfc_key` |
+| 입력 변수 | `corp_code` 고유번호 |
+| Connector Action | `GetCompanyOverview` |
+| 검증 발화 | `삼성전자 고유번호 00126380으로 기업개황 조회해줘.` |
+
+<CoachNote title="학습 순서">
+OpenDART의 재무제표 API는 입력값이 많아 처음부터 붙이면 비개발자가 API 연결 원리를 놓치기 쉽습니다.
+이 과정에서는 `기업개황`처럼 입력이 단순한 API로 연결 방식을 먼저 익히고, 같은 패턴을 `단일회사 전체 재무제표` API로 확장합니다.
+</CoachNote>
+
+## 왜 별도 페이지로 분리했나
+
+| 2번 HRD 교육운영 Agent 실습 | 3번 신사업 커스텀 커넥터 실습 |
+|---|---|
+| 내부 업무 산출물 생성 중심 | 외부 REST API 연결 방법 중심 |
+| Knowledge, Skill, SharePoint/Outlook Tool 중심 | OpenAPI 명세, 인증, 도구 채택 검증 중심 |
+| 더미데이터로 전체 업무 흐름 시연 | API 호출 경로와 디버깅 포인트 시연 |
+
+## 문서 구성
+
+| 순서 | 문서 | 결과 |
+|---|---|---|
+| 1 | [REST API 선정 + OpenAPI v2 JSON 작성](/docs/business-finance-api/openapi-authoring) | OpenDART API를 설명하는 OpenAPI 명세를 준비합니다. |
+| 2 | [커스텀 커넥터 등록 + 채택 검증](/docs/business-finance-api/register-rest-api) | OpenAPI 명세를 커스텀 커넥터로 등록하고 Copilot Studio Agent에 추가합니다. |
+| 3 | [신사업 재무분석 확장 포인트](/docs/business-finance-api/opendart-finance-extension) | 같은 방식으로 재무제표 API와 분석 Agent로 확장하는 기준을 정리합니다. |
+
+## 공식 문서 기준
+
+Microsoft Learn의 REST API Tool 문서는 이 기능을 preview로 설명하며, REST API를 연결하려면 OpenAPI 명세, 인증 정보, 모델이 도구 호출 시점을 판단할 수 있는 설명이 필요하다고 안내합니다.
+또한 현재 문서 기준으로 REST API Tool은 OpenAPI v2 JSON 파일을 요구하고, v3 명세를 제출하면 생성 과정에서 v2로 변환됩니다.
+조직 환경에 따라 Copilot Studio의 `Add tool` 메뉴에 `REST API`가 보이지 않을 수 있습니다.
+이 경우 Power Apps의 `사용자 지정 커넥터`에서 OpenAPI 파일을 먼저 가져온 뒤, Copilot Studio에서 Connector Tool로 추가합니다.
+
+- [Microsoft Learn: Extend your agent with tools from a REST API](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-rest-api)
+- [OpenDART 기업개황 개발가이드](https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019002)
+
+## 시작하기
+
+[실습 1. REST API 선정 + OpenAPI v2 JSON 작성](/docs/business-finance-api/openapi-authoring)부터 진행합니다.

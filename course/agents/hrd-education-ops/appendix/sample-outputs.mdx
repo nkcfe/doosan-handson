@@ -1,0 +1,68 @@
+---
+title: 샘플 산출물
+slug: /agents/hrd-education-ops/appendix/sample-outputs
+description: HRD 교육운영 Agent Demo에서 생성하는 샘플 산출물과 SharePoint 저장 기준을 설명합니다.
+displayed_sidebar: handsOnSidebar
+---
+
+# 샘플 산출물
+
+샘플 산출물은 Tool 실행 전에도 완성 결과를 확인할 수 있도록 준비한 예시 파일입니다.
+실제 연결이 완료되면 Agent가 동일한 유형의 파일을 SharePoint에 생성합니다.
+
+## 로컬 파일 위치
+
+```text
+doosan-agents/agents/hrd-education-ops-assets/sample-output/
+```
+
+| 파일 | 설명 |
+|---|---|
+| `01_admission-guide.html` | 입과안내 페이지 예시 |
+| `02_announcement-mail.md` | 안내메일 초안 예시 |
+| `03_reminder-mail.md` | 리마인더 메일 초안 예시 |
+| `04_attendance-sheet.csv` | 출력용 출석부 예시 |
+| `05_group-assignment.csv` | 조 편성표 예시 |
+| `06_instructor-log.md` | 강사일지 예시 |
+
+## SharePoint 확인 위치
+
+| 항목 | 값 |
+|---|---|
+| 사이트 | `https://weplanetwepla.sharepoint.com/sites/doosan_demo` |
+| 라이브러리 | `Shared Documents` |
+| 폴더 | `HDR_DEMO` |
+
+<Shot
+  src="/img/handson/hrd-education-ops/07-sharepoint-hdr-demo-folder.jpg"
+  alt="SharePoint HDR_DEMO 폴더에 샘플 산출물이 업로드된 화면"
+  caption="SharePoint `HDR_DEMO` 폴더에서 Knowledge 파일과 샘플 산출물을 확인할 수 있습니다."
+/>
+
+## 산출물 사용 기준
+
+| 산출물 | 사용 기준 |
+|---|---|
+| 입과안내 페이지 | SharePoint 파일로 저장한 뒤 공유 링크 생성 |
+| 안내메일 초안 | Outlook 초안으로 저장 |
+| 리마인더 초안 | Outlook 초안으로 저장 |
+| 출석부 | 출력 가능한 CSV 또는 문서로 저장 |
+| 조 편성표 | CSV로 저장하고 안내메일에 요약 포함 |
+| 강사일지 | 교육 전에는 양식 초안, 교육 후에는 실제 운영 내용 반영 |
+
+## 파일명 규칙
+
+실제 Tool 실행 시에는 교육명과 일자를 포함한 폴더를 만들고 그 안에 산출물을 저장합니다.
+
+```text
+HDR_DEMO/HRD-Agent-Demo/{교육명}-{교육일자}/
+```
+
+예시:
+
+```text
+HDR_DEMO/HRD-Agent-Demo/2026년 3분기 신입 OJT-2026-07-15/
+```
+
+이전 문서: [Knowledge 파일 설명](/docs/agents/hrd-education-ops/appendix/knowledge-files)  
+다음 문서: [트러블슈팅](/docs/agents/hrd-education-ops/appendix/troubleshooting)

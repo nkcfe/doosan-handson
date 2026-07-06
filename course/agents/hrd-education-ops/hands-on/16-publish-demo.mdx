@@ -1,0 +1,82 @@
+---
+title: 16. Publish / 데모 링크 확인하기
+slug: /agents/hrd-education-ops/hands-on/publish-demo
+description: Preview 검증을 통과한 HRD 교육운영 Agent Demo를 게시하고 데모 링크를 확인합니다.
+displayed_sidebar: handsOnSidebar
+---
+
+# 16. Publish / 데모 링크 확인하기
+
+Preview 검증을 통과하면 Agent를 게시합니다.
+게시 전에는 Instructions, Knowledge, Skills, Connected agents, Tools가 모두 원하는 구성인지 다시 확인합니다.
+
+## 게시 전 체크리스트
+
+- [ ] 오케스트레이터 Instructions에 데모 범위와 승인 기준이 들어갔습니다.
+- [ ] Knowledge 파일 8개가 업로드되었습니다.
+- [ ] Skill 4개가 연결되었습니다.
+- [ ] `조 편성 Agent`가 연결되었습니다.
+- [ ] `출석부 Agent` 연결 또는 목업 기준이 준비되었습니다.
+- [ ] SharePoint Tool 3개가 연결되었습니다.
+- [ ] Outlook Tool 2개가 연결되었습니다.
+- [ ] Preview 테스트 5개를 통과했습니다.
+
+## 게시 작업
+
+<Step n={1} title="Publish 선택">
+
+Copilot Studio 상단의 `Publish` 버튼을 선택합니다.
+
+✅ 확인: 게시 확인 화면 또는 게시 진행 상태가 표시되면 정상입니다.
+
+</Step>
+
+<Step n={2} title="게시 완료 확인">
+
+게시가 완료될 때까지 기다립니다.
+게시 중 오류가 발생하면 어떤 구성 요소에서 오류가 났는지 확인합니다.
+
+✅ 확인: Agent가 최신 상태로 게시되었다는 메시지가 보이면 정상입니다.
+
+</Step>
+
+<Step n={3} title="데모 링크 확인">
+
+게시 후 사용할 채널 또는 공유 링크를 확인합니다.
+링크를 열어 Agent가 접근 가능한 상태인지 확인합니다.
+
+✅ 확인: 링크로 접속했을 때 `HRD 교육운영 Agent Demo`와 대화할 수 있으면 정상입니다.
+
+</Step>
+
+## 게시 후 확인 질문
+
+게시된 Agent에서 아래 질문을 실행합니다.
+
+```text
+2026년 3분기 신입 OJT 교육 운영 준비해줘.
+입과안내 페이지 링크, 안내메일 초안, 4개 조 편성,
+출력용 출석부, 강사일지 초안까지 만들어줘.
+메일은 발송하지 말고 초안으로만 만들어줘.
+```
+
+## 게시 후 산출물 확인
+
+| 산출물 | 확인 위치 |
+|---|---|
+| 입과안내 페이지 | SharePoint 교육별 폴더 |
+| 조 편성표 | SharePoint 교육별 폴더 또는 Agent 응답 |
+| 출력용 출석부 | SharePoint 교육별 폴더 |
+| 강사일지 | SharePoint 교육별 폴더 |
+| 안내메일 초안 | Outlook 초안함 |
+| 리마인더 초안 | Outlook 초안함 |
+
+## 완료 기준
+
+- Agent가 게시되었습니다.
+- 데모 링크로 접속할 수 있습니다.
+- 게시된 Agent에서 전체 운영 준비 요청이 정상 응답합니다.
+- SharePoint/Outlook 산출물 위치가 확인되었습니다.
+
+이전 단계: [15. Preview 테스트하기](/docs/agents/hrd-education-ops/hands-on/preview-test)  
+다음 문서: [Instructions 원문](/docs/agents/hrd-education-ops/appendix/instructions-source)

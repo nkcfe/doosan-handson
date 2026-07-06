@@ -1,0 +1,79 @@
+---
+title: 기능별 Agent 패턴 카탈로그
+slug: /patterns
+description: Doosan Agent 사례를 팀 주제가 아니라 기능 단위 12개 패턴으로 분류하고, 새 경험 기반 핸즈온으로 연결합니다.
+displayed_sidebar: patternsSidebar
+---
+
+# 기능별 Agent 패턴 카탈로그
+
+<LabHeader
+  level="기본"
+  time="30분"
+  build="업무 요청을 기능 단위 12개 패턴으로 분류하고 패턴별 핸즈온으로 진입하는 카탈로그"
+/>
+
+이 파트의 기준은 **에이전트 주제**가 아니라 **기능 패턴**입니다.
+`보안감사팀 Agent`, `HRD Agent`, `신사업 Agent`처럼 팀 이름을 먼저 두면 재사용 가능한 설계가 보이지 않습니다.
+따라서 문서 구조는 기능을 먼저 놓고, Doosan 팀 사례는 각 패턴의 적용 예시로 배치합니다.
+
+참조 기준은 [Easy Copilot Lab의 12 패턴 카탈로그](https://microsoft.github.io/easycopilotlab/docs/s03-design-patterns.html)입니다.
+Doosan 문서에서는 이 12개 패턴을 새 경험의 `Instructions`, `Knowledge`, `Tools`, `Skills`, `Evaluate` 흐름에 맞춰 핸즈온으로 재구성합니다.
+
+## 기능 패턴 한눈에 보기
+
+| 그룹 | 기능 패턴 | 한 문장 기준 | Doosan 적용 예시 |
+|---|---|---|---|
+| Inform | [1. 지식 근거 답변](/docs/patterns/01-knowledge-grounded-qa) | 문서, 제도, 매뉴얼을 근거로 답변 | 지속가능경영 기부 제도 안내 |
+| Inform | [2. 문서/보고서 생성](/docs/patterns/02-document-report-generation) | 입력과 근거를 표준 산출물로 변환 | 보안점검 보고서, HRD 안내메일 |
+| Inform | [3. 외부 정보 모니터링](/docs/patterns/03-external-monitoring) | 공시, 뉴스, 리포트 변화를 수집하고 요약 | OpenDART 공시, VCC 증권리포트 |
+| Act | [4. 정형 입력 워크플로우](/docs/patterns/04-structured-intake-workflow) | 입력값을 받아 검증하고 업무 레코드로 정리 | 기부 신청, 개선조치 접수 |
+| Act | [5. 검토/승인 라우팅](/docs/patterns/05-review-approval-routing) | 결과를 검토자에게 넘기고 승인 후 진행 | 보안점검 팀장 보고, 자료 확정 |
+| Act | [6. 조건 기반 알림](/docs/patterns/06-condition-alerting) | 일정이나 조건에 맞춰 알림과 리포트 생성 | AI/OE 프로젝트 지연 알림 |
+| Integrate | [7. 데이터/로그 분석](/docs/patterns/07-data-log-analysis) | Excel, CSV, 로그를 필터링하고 판정 | 보안감사 로그, Compliance 점검 |
+| Integrate | [8. 시스템/API 조회](/docs/patterns/08-system-api-reader) | Connector/API로 시스템을 읽기 전용 조회 | OpenDART, SharePoint, Outlook |
+| Inform | [9. 다중 소스 합성](/docs/patterns/09-multi-source-orchestration) | 여러 Tool, Skill, 하위 Agent 결과를 조합 | HRD 교육운영 오케스트레이션 |
+| Act | [10. 대화형 입력 수집](/docs/patterns/10-conversational-intake) | 부족한 값을 대화로 채워 양식을 완성 | 교육 개설, 기부 요청, 조치 등록 |
+| Integrate | [11. OCR/추출 파이프라인](/docs/patterns/11-ocr-extraction) | PDF, 이미지에서 값을 추출해 검증 | EHS 개선조치, 리포트 PDF |
+| Integrate | [12. 승인 후 시스템 쓰기](/docs/patterns/12-human-approved-writeback) | 시스템 변경은 사람 승인 뒤 실행 | SharePoint 업데이트, 메일 발송 |
+
+## 팀 사례는 패턴의 예시다
+
+| Doosan 사례 | 주 기능 패턴 | 함께 붙는 패턴 | 핸즈온에서 다루는 위치 |
+|---|---|---|---|
+| 퇴직자 보안점검 자동화 | 7. 데이터/로그 분석 | 2, 5, 6 | 패턴 7 대표 실습 |
+| 업무혁신 PJT 관리 | 6. 조건 기반 알림 | 7, 2, 12 | 패턴 6 대표 실습 |
+| HRD 교육운영 | 9. 다중 소스 합성 | 2, 6, 10 | 패턴 9 대표 실습 |
+| OpenDART 재무데이터 분석 | 8. 시스템/API 조회 | 7, 2, 3 | 패턴 8 대표 실습 |
+| 기부 제도 안내/신청 | 1. 지식 근거 답변 | 4, 10, 12 | 패턴 1, 4, 10 |
+| EHS 개선조치 정리 | 11. OCR/추출 | 7, 2, 12 | 패턴 11 |
+| 브랜드피 매출자료 생성 | 2. 문서/보고서 생성 | 6, 7, 12 | 패턴 2, 6 |
+| VCC 증권리포트 분석 | 9. 다중 소스 합성 | 3, 7, 2 | 패턴 3, 9 |
+| Compliance 상시 점검 | 7. 데이터/로그 분석 | 8, 5, 12 | 패턴 7, 8 |
+
+<CoachNote title="작성 기준">
+패턴 문서는 완성된 제품 설명이 아니라 현업자가 직접 따라 만들 수 있는 핸즈온입니다.
+각 문서는 `기능 정의 → 적용 예시 → Agent 설정 → 데이터/도구 → Preview → Evaluate` 순서로 구성합니다.
+</CoachNote>
+
+## 추천 학습 순서
+
+| 순서 | 문서 | 목적 |
+|---|---|---|
+| 1 | [new experience 공통 데모 Agent](/docs/patterns/new-experience-demo-agent) | 12개 패턴을 분류하고 실습을 안내하는 기본 Agent를 만듭니다. |
+| 2 | [패턴 7. 데이터/로그 분석](/docs/patterns/07-data-log-analysis) | 보안감사팀 사례를 예시로 로그 필터링과 결과표를 설계합니다. |
+| 3 | [대표 실습. 퇴직자 보안점검 Agent 구축](/docs/patterns/security-audit-retiree-check) | 실제 Copilot Studio 화면에서 보안감사팀 데모 Agent를 만들고 검증합니다. |
+| 4 | [패턴 2. 문서/보고서 생성](/docs/patterns/02-document-report-generation) | 분석 결과를 보고서, 메일, 표준 문서로 변환합니다. |
+| 5 | [패턴 6. 조건 기반 알림](/docs/patterns/06-condition-alerting) | 일정/조건 기반 점검과 알림 초안을 설계합니다. |
+| 6 | [패턴 8. 시스템/API 조회](/docs/patterns/08-system-api-reader) | 외부 API와 사내 시스템 조회를 Tool로 연결합니다. |
+| 7 | [패턴 9. 다중 소스 합성](/docs/patterns/09-multi-source-orchestration) | 여러 기능을 하나의 업무 흐름으로 묶습니다. |
+
+## 공식 문서 기준
+
+Microsoft Learn은 Copilot Studio 새 경험을 `Build`, `Preview`, `Evaluate`, `Monitor` 탭 중심의 단일 제작 화면으로 설명합니다.
+새 경험은 instructions와 enhanced orchestration runtime을 중심으로 동작하며, classic agent와 상호 변환할 수 없습니다.
+
+- [Microsoft Learn: Agents overview, new experience](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview)
+- [Microsoft Learn: Classic vs. new agent experience](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/classic-vs-new)
+
+다음 단계: [new experience 공통 데모 Agent 만들기](/docs/patterns/new-experience-demo-agent)

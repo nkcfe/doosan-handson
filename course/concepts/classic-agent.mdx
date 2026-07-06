@@ -1,0 +1,86 @@
+---
+id: concept-classic-agent
+title: 5. Classic과 무엇이 다른가
+slug: /concepts/classic-agent
+description: Copilot Studio classic agent(Topics·노드·변수·조건·Flow)를 새 경험과 head-to-head로 비교하고, 언제 클래식이 맞는지 정리합니다.
+displayed_sidebar: conceptsSidebar
+---
+
+import Admonition from '@theme/Admonition';
+
+# 5. Classic과 무엇이 다른가
+
+Copilot Studio에는 **두 가지 저작 경험**이 공존합니다. [3. 새 경험](/docs/concepts/copilot-studio-new-experience)과 [4. Skill 기반 전체 가이드](/docs/concepts/skill-based-new-experience-guide)를 봤으니, 여기서는 클래식이 무엇이고 둘이 어떻게 다른지, 언제 어느 쪽이 맞는지를 정리합니다.
+
+Classic agent는 **대화 흐름을 직접 그리는 방식**입니다.
+사용자가 어떤 말을 하면 어떤 Topic이 실행되고, 그 Topic 안에서 어떤 질문을 하고, 어떤 변수에 값을 담고, 어떤 조건으로 분기할지를 노드로 설계합니다.
+
+Microsoft Learn 기준으로 classic experience는 Topics, flows, branching logic, explicit configuration nodes 중심으로 저작합니다.
+
+## 한눈에 비교
+
+| 항목 | Classic agent | New agent experience |
+|---|---|---|
+| 저작 단위 | Topics와 노드 | Instructions와 구성요소 |
+| 시작점 | Trigger phrase | 에이전트 목적 설명 |
+| 화면 | Topics·Knowledge·Actions·Settings 분리 | Build·Preview·Evaluate·Monitor 탭 |
+| 오케스트레이션 | Classic / Generative 모드 선택 | Enhanced runtime 고정 |
+| 강점 | 결정론적 흐름 통제 | 자연어 요청 해석, 지식·도구·스킬 조합 |
+| 성숙도 | 광범위한 기능 (GA) | Production-Ready Preview |
+| 상호 전환 | **불가** (데이터 모델 상이) | **불가** (데이터 모델 상이) |
+
+<Admonition type="warning" title="한 번 고르면 못 바꾼다">
+새 경험으로 만든 에이전트를 클래식으로, 또는 그 반대로 **전환하는 경로는 없습니다.** 두 경험은 근본적으로 다른 아키텍처와 런타임을 씁니다. 그래서 만들기 전에 어느 경험으로 갈지 먼저 정해야 합니다.
+</Admonition>
+
+## 화면에서 보이는 기준
+
+| 영역 | 역할 |
+|---|---|
+| **Topics** | 사용자 의도별 대화 흐름. Trigger phrases로 시작 |
+| **Knowledge** | 문서·웹·Dataverse 등 답변 근거 |
+| **Actions / Tools** | Power Automate Flow, connector 등 외부 실행 |
+| **Settings** | 인증, 채널, 오케스트레이션 모드 등 설정 |
+
+## Classic의 핵심 구성요소
+
+| 구성요소 | 쉽게 말하면 | 쓰는 경우 |
+|---|---|---|
+| Topic | 하나의 업무 대화 흐름 | 휴가 신청, 장비 반납, 문의 접수 |
+| Trigger phrases | Topic을 부르는 예시 문장 | "휴가 신청할래", "연차 등록" |
+| Question | 사용자에게 값을 물어봄 | 날짜, 이름, 유형 입력 |
+| Entity | 입력값에서 날짜·숫자·선택지를 추출 | "내일", "3일", "연차" |
+| Variable | 대화 중 값을 저장 | `Topic.StartDate`, `Global.UserName` |
+| Condition | 값에 따라 분기 | 반차/연차, 승인 필요 여부 |
+| Flow | 외부 시스템 실행 | 메일 발송, SharePoint 저장, Dataverse 등록 |
+
+## 언제 Classic이 맞나
+
+| 상황 | 판단 |
+|---|---|
+| 절차가 고정되어 있다 | Classic이 유리합니다. 사용자가 반드시 지나야 하는 질문·조건·승인 단계를 그릴 수 있습니다. |
+| 입력값 검증이 중요하다 | Entity, Variable, Condition으로 입력 품질을 통제합니다. |
+| 운영자가 흐름을 눈으로 검토해야 한다 | 노드 캔버스가 인수인계와 교육에 유리합니다. |
+| Flow 호출 순서가 고정되어 있다 | Topic 안에 명시적으로 배치할 수 있습니다. |
+
+<Admonition type="info" title="HRD 데모와의 관계">
+HRD 교육운영 업무도 classic으로 만들 수 있습니다. 다만 이 데모의 목표는 "한 요청을 오케스트레이터가 해석해 여러 하위 절차를 고르는 구조"를 구현하는 것이므로, 본 핸즈온은 new experience를 기준으로 진행합니다.
+</Admonition>
+
+## Classic이 불리한 경우
+
+| 상황 | 이유 |
+|---|---|
+| 사용자의 요청 표현이 매우 다양하다 | Trigger phrase와 Topic 분기가 늘어나기 쉽습니다. |
+| 하나의 요청 안에 여러 의도가 섞인다 | Topic 하나로 고정하기 어렵습니다. |
+| 업무 절차를 지침과 하위 역량으로 나누고 싶다 | new experience의 Instructions, Skills, Connected agents 쪽이 설명하기 쉽습니다. |
+
+## 다음으로
+
+- [6. 정석 구조](/docs/concepts/canonical-structure) — 새 경험으로 만드는 두산 팀 Agent의 공통 골격
+
+## 공식 문서
+
+- https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/classic-vs-new
+- https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-create-edit-topics
+- https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions
